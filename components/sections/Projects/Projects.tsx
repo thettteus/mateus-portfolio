@@ -55,7 +55,10 @@ const projects: Project[] = [
     live: true,
     note: 'Launched Aug 2026',
     lead: 'A live travel platform bringing destinations, trails, stays, experiences, and practical travel tools into one Patagonia planning experience.',
-    call: { label: 'My role', text: 'I led product strategy, experience design, and engineering, taking Plan Patagonia from concept to launch.' },
+    call: {
+      label: 'My role',
+      text: 'I led product strategy, experience design, and engineering, taking Plan Patagonia from concept to launch.',
+    },
     stack: ['TypeScript', 'Next.js', 'Prisma', 'Neon Postgres', 'Claude API'],
     links: [{ label: 'Visit site', href: 'https://planpatagonia.com/' }],
     media: shot('/assets/projects/plan_patagonia.avif', 'Plan Patagonia project preview'),
@@ -64,23 +67,44 @@ const projects: Project[] = [
     id: 'wee',
     name: 'Workflow Execution Engine',
     role: 'Open source, thesis',
-    type: 'Engineering platform',
+    type: 'AI workflow platform',
     live: true,
-    lead: 'From engineering knowledge to executable workflows. WEE runs versioned, replayable AI pipelines with explicit budgets. Already used to review and open real pull requests, end to end.',
+    lead: 'Build engineering workflows from AI steps and sandboxed tools, run them on local or hosted models under token, cost and time budgets, and replay every step. Then measure which model is good enough: WEE re-runs recorded inputs on candidate models and proposes a cheaper one only when the evidence supports it.',
     call: {
       label: 'Key call',
-      text: <><code>core/tool/git</code> deliberately has no push op. Landing a fix on GitHub goes through the generic http tool speaking GitHub’s own Git Data API, instead of a one-off integration bolted onto git.</>,
+      text: (
+        <>
+          WEE never switches models on its own. <code>wee eval</code> proposes a candidate only when
+          the lower bound of its agreement interval clears the threshold, and the change still lands
+          as an explicit, versioned Worker edit you review.
+        </>
+      ),
     },
-    stack: ['Go', 'TypeScript', 'JSON Schema', 'LLM APIs'],
+    stack: ['Go', 'TypeScript', 'React', 'JSON Schema', 'Local + hosted LLMs'],
     repo: 'thettteus/workflow-execution-engine',
     links: [
       { label: 'GitHub', href: 'https://github.com/thettteus/workflow-execution-engine' },
-      { label: 'Case study', href: 'https://github.com/thettteus/workflow-execution-engine/blob/main/docs/CASE-STUDY.md' },
-      { label: 'Architecture', href: 'https://github.com/thettteus/workflow-execution-engine/blob/main/docs/ARCHITECTURE.md' },
-      { label: 'ADRs', href: 'https://github.com/thettteus/workflow-execution-engine/tree/main/docs/adr' },
-      { label: 'Vision', href: 'https://github.com/thettteus/workflow-execution-engine/blob/main/docs/VISION.md' },
+      {
+        label: 'Model selection proof',
+        href: 'https://github.com/thettteus/workflow-execution-engine/blob/main/examples/pr-review/proof/README.md',
+      },
+      {
+        label: 'Case study',
+        href: 'https://github.com/thettteus/workflow-execution-engine/blob/main/docs/CASE-STUDY.md',
+      },
+      {
+        label: 'Architecture',
+        href: 'https://github.com/thettteus/workflow-execution-engine/blob/main/docs/ARCHITECTURE.md',
+      },
+      {
+        label: 'ADRs',
+        href: 'https://github.com/thettteus/workflow-execution-engine/tree/main/docs/adr',
+      },
     ],
-    media: shot('/assets/projects/wee.avif', 'Workflow Execution Engine project preview'),
+    media: shot(
+      '/assets/projects/wee.avif',
+      'WEE editor: start a workflow from a template or add a first step',
+    ),
     mediaClass: 'is-dark',
   },
   {
@@ -91,7 +115,12 @@ const projects: Project[] = [
     lead: 'Every Kafka service re-implements the same connection, retry and error handling, each with its own bugs. This SDK packages those patterns once, so services ship events instead of plumbing.',
     call: {
       label: 'Key call',
-      text: <>Defaults to <code>acks=all</code> and <code>auto.offset.reset=earliest</code>: safe out of the box, one config map away from full librdkafka control.</>,
+      text: (
+        <>
+          Defaults to <code>acks=all</code> and <code>auto.offset.reset=earliest</code>: safe out of
+          the box, one config map away from full librdkafka control.
+        </>
+      ),
     },
     stack: ['Go', 'Apache Kafka'],
     repo: 'thettteus/go-kafka-sdk',
