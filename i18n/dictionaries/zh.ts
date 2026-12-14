@@ -37,13 +37,13 @@ const zh: Dict = {
     verified: '已认证',
     role: ['产品工程师', 'Plan Patagonia 创始人'],
     location: '加拿大温哥华',
-    bio: '我直接与科技公司的 CEO 合作。我开发了 WEE，用来比较不同 AI 模型的代码审查结果。',
+    bio: '5 年多来，我把产品从 CEO 的第一份需求一路带到上线。我交付 AI 智能体、数据管道和上层界面，服务一个被 30 多家企业使用的平台。',
     areasLabel: '我的工作领域',
     areas: {
       product: { title: '产品', sub: '策略、执行、成效' },
       engineering: { title: '工程', sub: '全栈、分布式系统' },
       data: { title: '数据', sub: '数据管道、分析、规模化' },
-      ai: { title: 'AI', sub: 'LLM 应用、智能体、RAG' },
+      ai: { title: 'AI', sub: '智能体、RAG、模型评估' },
     },
   },
 
@@ -125,16 +125,8 @@ const zh: Dict = {
 
   stack: {
     title: '我的技术栈。',
-    areas: [
-      { name: '编程语言', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
-      { name: 'AI', tools: ['LLM API', 'RAG', 'LangGraph', 'LangSmith', '提示词工程', '工具调用', '结构化输出', '向量嵌入', '编程智能体', 'MCP'] },
-      { name: '框架', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
-      { name: '数据', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', '数据管道', '查询优化'] },
-      { name: '架构', tools: ['微服务', '事件驱动', '分布式系统', '后台任务', 'SDK'] },
-      { name: '测试', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
-      { name: '基础设施', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
-      { name: '可观测性', tools: ['Prometheus', 'Grafana', 'CloudWatch', '可观测性'] },
-    ],
+    label: '我使用的工具示意图：从界面到 API、AI 和数据，底层是测试、可观测性和基础设施。',
+    legend: { core: '日常使用', also: '也用于生产', gate: '每一步都有测试' },
   },
 
   leverage: {

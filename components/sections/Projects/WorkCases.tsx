@@ -98,6 +98,10 @@ export default function WorkCases({ cases, t }: { cases: WorkCase[]; t: Dict['wo
         </div>
       </div>
       <div className="wk-folder">
+        <div className="wk-titlebar" aria-hidden="true">
+          <span className="wk-lights"><i /><i /><i /></span>
+          <span>selected-work</span>
+        </div>
         <div className="wk-picker" ref={picker} role="group" aria-label={t.choose}
           onKeyDown={onKeyDown} onFocus={event => {
             if (event.target.matches(':focus-visible')) setAuto(false);
@@ -105,13 +109,18 @@ export default function WorkCases({ cases, t }: { cases: WorkCase[]; t: Dict['wo
           {cases.map((project, i) => (
             <button key={project.id} type="button"
               aria-current={active === i ? 'true' : undefined} onClick={() => select(i)}>
+              <svg className="wk-file" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3" /></svg>
               <span>{project.shortName ?? project.name}</span>
               <span className="wk-mobile-name">{project.mobileName ?? project.shortName ?? project.name}</span>
               {active === i && (
                 <i aria-hidden="true" onAnimationEnd={() => setActive(wrap(active + 1))} />
               )}
+              <span className="wk-close" aria-hidden="true">×</span>
             </button>
           ))}
+        </div>
+        <div className="wk-crumbs" aria-hidden="true">
+          selected-work <span>›</span> <b>{cases[active].name}</b>
         </div>
 
         <div className="wk-stage" ref={stage} aria-live={auto ? 'off' : 'polite'}
@@ -169,6 +178,10 @@ export default function WorkCases({ cases, t }: { cases: WorkCase[]; t: Dict['wo
               </div>
             </article>
           ))}
+        </div>
+        <div className="wk-statusbar" aria-hidden="true">
+          <span><i />{cases[active].role}</span>
+          <span>{active + 1} / {cases.length}</span>
         </div>
       </div>
     </div>

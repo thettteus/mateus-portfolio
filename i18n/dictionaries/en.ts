@@ -36,13 +36,13 @@ const en = {
     verified: 'Verified',
     role: ['Product engineer', 'Founder of Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'I work directly with tech CEOs. I also built WEE to compare how AI models review code.',
+    bio: '5+ years taking products from a CEO’s first brief to production. I ship AI agents, data pipelines and the interfaces on top, for a platform used by 30+ enterprises.',
     areasLabel: 'What I work on',
     areas: {
       product: { title: 'Product', sub: 'Strategy, execution, impact' },
       engineering: { title: 'Engineering', sub: 'Full-stack, distributed systems' },
       data: { title: 'Data', sub: 'Pipelines, analytics, scale' },
-      ai: { title: 'AI', sub: 'LLM apps, agents, RAG' },
+      ai: { title: 'AI', sub: 'Agents, RAG, model evaluation' },
     },
   },
 
@@ -124,16 +124,8 @@ const en = {
 
   stack: {
     title: 'What I build with.',
-    areas: [
-      { name: 'Languages', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
-      { name: 'AI', tools: ['LLM APIs', 'RAG', 'LangGraph', 'LangSmith', 'Prompt engineering', 'Tool calling', 'Structured outputs', 'Embeddings', 'Code agents', 'MCP'] },
-      { name: 'Frameworks', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
-      { name: 'Data', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', 'Data pipelines', 'Query optimization'] },
-      { name: 'Architecture', tools: ['Microservices', 'Event-driven', 'Distributed systems', 'Background workers', 'SDKs'] },
-      { name: 'Testing', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
-      { name: 'Infrastructure', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
-      { name: 'Observability', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'Observability'] },
-    ],
+    label: 'Diagram of the tools I use, from interface to API, AI and data, with tests, observability and infrastructure underneath.',
+    legend: { core: 'daily driver', also: 'also shipped with', gate: 'test at every hand-off' },
   },
 
   leverage: {

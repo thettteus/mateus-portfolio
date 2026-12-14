@@ -37,13 +37,13 @@ const pt: Dict = {
     verified: 'Verificado',
     role: ['Engenheiro de produto', 'Fundador do Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'Trabalho direto com CEOs de tecnologia. Criei o WEE para comparar como modelos de IA revisam código.',
+    bio: '5+ anos levando produtos do briefing do CEO à produção. Entrego agentes de IA, pipelines de dados e interfaces para uma plataforma usada por 30+ empresas.',
     areasLabel: 'No que eu trabalho',
     areas: {
       product: { title: 'Produto', sub: 'Estratégia, execução, impacto' },
       engineering: { title: 'Engenharia', sub: 'Full-stack, sistemas distribuídos' },
       data: { title: 'Dados', sub: 'Pipelines, analytics, escala' },
-      ai: { title: 'IA', sub: 'Apps com LLM, agentes, RAG' },
+      ai: { title: 'IA', sub: 'Agentes, RAG, avaliação de modelos' },
     },
   },
 
@@ -125,16 +125,8 @@ const pt: Dict = {
 
   stack: {
     title: 'Com o que eu construo.',
-    areas: [
-      { name: 'Linguagens', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
-      { name: 'IA', tools: ['APIs de LLM', 'RAG', 'LangGraph', 'LangSmith', 'Prompt engineering', 'Tool calling', 'Structured outputs', 'Embeddings', 'Agentes de código', 'MCP'] },
-      { name: 'Frameworks', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
-      { name: 'Dados', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', 'Pipelines de dados', 'Otimização de queries'] },
-      { name: 'Arquitetura', tools: ['Microsserviços', 'Event-driven', 'Sistemas distribuídos', 'Workers em background', 'SDKs'] },
-      { name: 'Testes', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
-      { name: 'Infraestrutura', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
-      { name: 'Observabilidade', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'Observabilidade'] },
-    ],
+    label: 'Diagrama das ferramentas que uso, da interface à API, IA e dados, com testes, observabilidade e infraestrutura por baixo.',
+    legend: { core: 'uso diário', also: 'também em produção', gate: 'teste em cada etapa' },
   },
 
   leverage: {

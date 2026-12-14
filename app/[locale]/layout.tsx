@@ -1,7 +1,6 @@
 import '@/styles/main.scss';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
-import DrawLines from '@/components/ui/DrawLines';
 import { EMAIL, GITHUB, LINKEDIN } from '@/components/sections/Contact/links';
 import { LANGS, SITE, isLocale, locales } from '@/i18n/config';
 import { getDict } from '@/i18n/dictionaries';
@@ -89,7 +88,6 @@ export default async function RootLayout({ children, params }: { children: React
       </head>
       <body>
         {children}
-        <DrawLines />
       </body>
     </html>
   );

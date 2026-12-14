@@ -37,13 +37,13 @@ const fr: Dict = {
     verified: 'Vérifié',
     role: ['Ingénieur produit', 'Fondateur de Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'Je travaille avec des dirigeants de la tech. J’ai créé WEE pour comparer les revues de code de différents modèles d’IA.',
+    bio: '5+ ans à mener des produits du brief du CEO à la production. Agents IA, pipelines de données et interfaces pour une plateforme utilisée par 30+ entreprises.',
     areasLabel: 'Mes domaines',
     areas: {
       product: { title: 'Produit', sub: 'Stratégie, exécution, impact' },
       engineering: { title: 'Ingénierie', sub: 'Full-stack, systèmes distribués' },
       data: { title: 'Données', sub: 'Pipelines, analytique, scalabilité' },
-      ai: { title: 'IA', sub: 'Apps LLM, agents, RAG' },
+      ai: { title: 'IA', sub: 'Agents, RAG, évaluation de modèles' },
     },
   },
 
@@ -125,16 +125,8 @@ const fr: Dict = {
 
   stack: {
     title: 'Mes outils.',
-    areas: [
-      { name: 'Langages', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
-      { name: 'IA', tools: ['API LLM', 'RAG', 'LangGraph', 'LangSmith', 'Prompt engineering', 'Tool calling', 'Sorties structurées', 'Embeddings', 'Agents de code', 'MCP'] },
-      { name: 'Frameworks', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
-      { name: 'Données', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', 'Pipelines de données', 'Optimisation de requêtes'] },
-      { name: 'Architecture', tools: ['Microservices', 'Event-driven', 'Systèmes distribués', 'Workers asynchrones', 'SDK'] },
-      { name: 'Tests', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
-      { name: 'Infrastructure', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
-      { name: 'Observabilité', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'Observabilité'] },
-    ],
+    label: 'Schéma des outils que j’utilise, de l’interface à l’API, l’IA et les données, avec tests, observabilité et infrastructure en dessous.',
+    legend: { core: 'usage quotidien', also: 'aussi en production', gate: 'test à chaque étape' },
   },
 
   leverage: {

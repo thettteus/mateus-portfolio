@@ -37,13 +37,13 @@ const es: Dict = {
     verified: 'Verificado',
     role: ['Ingeniero de producto', 'Fundador de Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'Trabajo con directores de empresas tecnológicas. Creé WEE para comparar cómo revisan código los modelos de IA.',
+    bio: '5+ años llevando productos del brief del CEO a producción: agentes de IA, pipelines de datos e interfaces para una plataforma de 30+ empresas.',
     areasLabel: 'En qué trabajo',
     areas: {
       product: { title: 'Producto', sub: 'Estrategia, ejecución, impacto' },
       engineering: { title: 'Ingeniería', sub: 'Full-stack, sistemas distribuidos' },
       data: { title: 'Datos', sub: 'Pipelines, analítica, escala' },
-      ai: { title: 'IA', sub: 'Apps con LLM, agentes, RAG' },
+      ai: { title: 'IA', sub: 'Agentes, RAG, evaluación de modelos' },
     },
   },
 
@@ -125,16 +125,8 @@ const es: Dict = {
 
   stack: {
     title: 'Con qué construyo.',
-    areas: [
-      { name: 'Lenguajes', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
-      { name: 'IA', tools: ['APIs de LLM', 'RAG', 'LangGraph', 'LangSmith', 'Prompt engineering', 'Tool calling', 'Structured outputs', 'Embeddings', 'Agentes de código', 'MCP'] },
-      { name: 'Frameworks', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
-      { name: 'Datos', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', 'Pipelines de datos', 'Optimización de consultas'] },
-      { name: 'Arquitectura', tools: ['Microservicios', 'Orientado a eventos', 'Sistemas distribuidos', 'Workers en segundo plano', 'SDKs'] },
-      { name: 'Testing', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
-      { name: 'Infraestructura', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
-      { name: 'Observabilidad', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'Observabilidad'] },
-    ],
+    label: 'Diagrama de las herramientas que uso, de la interfaz a la API, IA y datos, con pruebas, observabilidad e infraestructura debajo.',
+    legend: { core: 'uso diario', also: 'también en producción', gate: 'prueba en cada paso' },
   },
 
   leverage: {

@@ -37,13 +37,13 @@ const de: Dict = {
     verified: 'Verifiziert',
     role: ['Product Engineer', 'Gründer von Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'Ich arbeite direkt mit Tech-CEOs. Mit meinem Tool WEE vergleiche ich Code-Reviews verschiedener KI-Modelle.',
+    bio: 'Seit 5+ Jahren bringe ich Produkte vom CEO-Briefing in Produktion: KI-Agenten, Datenpipelines und Oberflächen für eine Plattform mit 30+ Unternehmen.',
     areasLabel: 'Woran ich arbeite',
     areas: {
       product: { title: 'Produkt', sub: 'Strategie, Umsetzung, Wirkung' },
       engineering: { title: 'Engineering', sub: 'Full-Stack, verteilte Systeme' },
       data: { title: 'Daten', sub: 'Pipelines, Analytics, Skalierung' },
-      ai: { title: 'KI', sub: 'LLM-Apps, Agenten, RAG' },
+      ai: { title: 'KI', sub: 'Agenten, RAG, Modell-Evaluierung' },
     },
   },
 
@@ -125,16 +125,8 @@ const de: Dict = {
 
   stack: {
     title: 'Womit ich baue.',
-    areas: [
-      { name: 'Sprachen', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
-      { name: 'KI', tools: ['LLM-APIs', 'RAG', 'LangGraph', 'LangSmith', 'Prompt Engineering', 'Tool Calling', 'Structured Outputs', 'Embeddings', 'Code-Agenten', 'MCP'] },
-      { name: 'Frameworks', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
-      { name: 'Daten', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', 'Datenpipelines', 'Query-Optimierung'] },
-      { name: 'Architektur', tools: ['Microservices', 'Event-driven', 'Verteilte Systeme', 'Background-Worker', 'SDKs'] },
-      { name: 'Testing', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
-      { name: 'Infrastruktur', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
-      { name: 'Observability', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'Observability'] },
-    ],
+    label: 'Diagramm meiner Werkzeuge, von der Oberfläche über API, KI und Daten, darunter Tests, Observability und Infrastruktur.',
+    legend: { core: 'täglich im Einsatz', also: 'auch produktiv genutzt', gate: 'Test bei jedem Schritt' },
   },
 
   leverage: {

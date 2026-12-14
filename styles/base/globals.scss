@@ -126,7 +126,9 @@ header {
 body::after {
   content: '';
   position: fixed;
-  inset: 0;
+  /* starts below the iOS safe area: Safari tints the status-bar strip from the
+     fixed element at the top edge, and this transparent layer would win over the bar */
+  inset: env(safe-area-inset-top, 0px) 0 0;
   z-index: 9999;
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -1775,48 +1777,6 @@ a:hover > .arrow-ur {
 .stk-head {
   margin-bottom: var(--space-head);
 }
-.stk-grid, .stk-row ul {
-  padding: 0;
-  list-style: none;
-  margin: 0;
-}
-.stk-grid {
-  --bg: var(--panel-1);
-  border: var(--stroke-w) solid var(--stroke);
-  border-radius: var(--r-lg);
-  background: var(--bg);
-  overflow: clip;
-}
-.stk-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
-  gap: clamp(16px, 3.2vw, 60px);
-  align-items: center;
-  padding: clamp(16px, 1.6vw, 24px) clamp(20px, 3vw, 40px);
-
-  &:nth-child(even) {
-    background: color-mix(in srgb, var(--ink) 4%, var(--panel-1));
-  }
-  /* chips keep one solid fill whatever the stripe behind them */
-  .chip {
-    background: var(--panel-1);
-  }
-  h3 {
-    font: 500 var(--fs-title)/1.2 var(--font-sans);
-    color: var(--ink);
-    letter-spacing: -0.03em;
-  }
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  @media (max-width: 799px) {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-}
-
 /* ============================================================
    LEVERAGE
    ============================================================ */
@@ -1867,7 +1827,7 @@ a:hover > .arrow-ur {
 }
 .lev-captions li {
   padding-top: 20px;
-  border-top: 1px solid #ffffff73;
+  border-top: 1px dotted #ffffff73;
 }
 .lev-captions li:last-child {
   border-color: var(--signal);
@@ -2929,16 +2889,15 @@ a:hover > .arrow-ur {
   padding: 9px 12px;
   border-bottom: var(--stroke-w) solid var(--divider);
 }
+/* window dots in the address field's grey, so only the editor carries colour */
 .wk-window-bar i {
+  flex: none;
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ff5f57;
-  box-shadow: inset 0 0 0 0.5px #0000001f;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
 }
-.wk-window-bar i:nth-child(2) { background: #febc2e; }
-.wk-window-bar i:nth-child(3) { background: #28c840; }
-/* address field, centred like a browser's; the dots' width is mirrored so it stays centred */
+/* address field, centred; shifted back by half the dots' width (3 × 10 + 2 × 6) */
 .wk-window-url {
   min-width: 0;
   max-width: min(60%, 420px);
@@ -2965,7 +2924,7 @@ a:hover > .arrow-ur {
   .wk-window-url {
     padding: 2px 8px;
     font-size: 9px;
-    translate: -16px 0;
+    translate: -15.5px 0;
   }
 }
 
@@ -3168,37 +3127,6 @@ a:hover > .arrow-ur {
   font-size: var(--fs-small);
 }
 
-/* DrawLines animates the outer contour once per sheet. */
-.is-drawable {
-  /* the drawn outline replaces the border; it has to win over every rule above */
-  border-color: transparent !important;
-}
-.draw-line {
-  position: absolute;
-  top: calc(var(--stroke-w) * -1);
-  left: calc(var(--stroke-w) * -1);
-  width: calc(100% + var(--stroke-w) * 2);
-  height: calc(100% + var(--stroke-w) * 2);
-  overflow: visible;
-  pointer-events: none;
-}
-.draw-line rect {
-  fill: none;
-  stroke: var(--stroke);
-  stroke-width: var(--stroke-w);
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.5s var(--ease-out) calc(var(--draw-i, 0) * 110ms);
-}
-.is-drawn > .draw-line rect {
-  stroke-dashoffset: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .draw-line rect {
-    transition: none;
-  }
-}
-
 /* ============================================================
    SCROLL: scroll-driven animations, transform and opacity only
    ============================================================ */
@@ -3220,7 +3148,7 @@ a:hover > .arrow-ur {
     }
 
     /* the folder (tabs and body together) settles as one sheet */
-    :is(.wk-folder, .dl-layers, .stk-grid, .c-panel) {
+    :is(.wk-folder, .dl-layers, .stk-diagram, .c-panel) {
       animation: sc-settle linear both;
       animation-timing-function: var(--ease);
       animation-timeline: view();
@@ -3523,38 +3451,6 @@ a:hover > .arrow-ur {
   }
 }
 
-/* stack: one panel, dotted rows, tools as diagram nodes */
-.stk-row {
-  grid-template-columns: minmax(150px, 0.7fr) minmax(0, 2.6fr);
-  padding: 14px clamp(16px, 2.4vw, 28px);
-
-  &:nth-child(even) {
-    background: none;
-  }
-  & + & {
-    border-top: 1px dotted var(--hair);
-  }
-  h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font: 500 13px/1.2 var(--font-code);
-    letter-spacing: 0;
-    color: var(--ink);
-  }
-  h3::before {
-    content: '';
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border: 1px solid var(--hair);
-    border-radius: 1px;
-  }
-  ul {
-    gap: 6px;
-  }
-}
-.stk-row,
 .wk-chips {
   .chip {
     min-height: 26px;
@@ -3565,11 +3461,6 @@ a:hover > .arrow-ur {
     font: 400 12px/1 var(--font-code);
     letter-spacing: 0;
     color: var(--ink);
-  }
-}
-@media (max-width: 799px) {
-  .stk-row {
-    gap: 10px;
   }
 }
 .ep-crumbs {
@@ -3665,5 +3556,326 @@ a:hover > .arrow-ur {
   .cover .cover-actions .book {
     --h: 2.65em;
     padding-inline: 1.05em;
+  }
+}
+
+/* hero areas strip, light theme: grey panel with ink text; dark theme keeps the dark strip */
+:root:not([data-theme='dark']) .cover .areas {
+  --dot: 1px dotted color-mix(in srgb, var(--ink) 30%, transparent);
+  background: color-mix(in srgb, var(--ink) 7%, var(--bg));
+  color: var(--ink-2);
+
+  b { color: var(--ink); }
+  .area-icon { stroke: var(--ink); }
+}
+
+/* depth rows: dotted dividers inset to the row padding, clear of the panel's sides */
+.dl-layers > li {
+  position: relative;
+  border-top: 0;
+}
+.dl-layers > li + li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: clamp(20px, 3vw, 40px);
+  right: clamp(20px, 3vw, 40px);
+  border-top: 1px dotted var(--hair);
+}
+
+/* ============================================================
+   STACK DIAGRAM: the go-kafka-sdk grammar; ~/ai is the one lime panel
+   ============================================================ */
+.stk-diagram {
+  --sd-line: color-mix(in srgb, var(--ink) 48%, transparent);
+  --sd-strong: color-mix(in srgb, var(--ink) 78%, transparent);
+  --sd-key: color-mix(in srgb, var(--black) 35%, var(--signal));
+  margin: 0;
+}
+.sd {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sd-tall {
+  display: none;
+  max-width: 380px;
+  margin-inline: auto;
+}
+/* below this the wide diagram's labels would render under 11px */
+@media (max-width: 1279px) {
+  .sd-wide { display: none; }
+  .sd-tall { display: block; }
+}
+.sd-panel {
+  --edge: var(--sd-strong);
+  --head: color-mix(in srgb, var(--ink) 9%, var(--panel-1));
+}
+.sd-panel.is-key {
+  --edge: var(--sd-key);
+  --head: var(--signal);
+}
+.sd-panel.is-side {
+  --edge: var(--sd-line);
+  --head: color-mix(in srgb, var(--ink) 4%, var(--panel-1));
+}
+.sd-box {
+  fill: var(--panel-1);
+  stroke: var(--edge);
+}
+.sd-head {
+  fill: var(--head);
+}
+.sd-rule {
+  fill: none;
+  stroke: var(--edge);
+}
+.sd-title {
+  font: 500 12px var(--font-code);
+  fill: var(--ink);
+}
+.sd-tilde {
+  fill: var(--ink-3);
+}
+.is-key .sd-title,
+.is-key .sd-tilde {
+  fill: var(--black);
+}
+.is-key .sd-tilde {
+  opacity: 0.55;
+}
+.sd-seal {
+  fill: var(--black);
+}
+.sd-seal-tick {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sd-tool rect {
+  fill: var(--panel-1);
+  stroke: var(--sd-line);
+}
+.sd-tool text {
+  font: 400 11.5px var(--font-code);
+  fill: var(--ink-2);
+}
+.sd-tool.is-core rect,
+.sd-key-core {
+  fill: color-mix(in srgb, var(--ink) 9%, var(--bg));
+  stroke: var(--sd-strong);
+}
+.sd-tool.is-core text {
+  font-weight: 500;
+  fill: var(--ink);
+}
+.sd-key-also {
+  fill: var(--panel-1);
+  stroke: var(--sd-line);
+}
+.sd-flow,
+.sd-head-mark {
+  fill: none;
+  stroke: var(--sd-strong);
+}
+.sd-head-mark {
+  stroke-width: 1.2;
+}
+.sd-gate {
+  fill: var(--panel-1);
+  stroke: var(--sd-line);
+  stroke-dasharray: 2 2;
+}
+.sd-bound {
+  fill: none;
+  stroke: var(--sd-line);
+  stroke-dasharray: 1 3;
+  stroke-linecap: round;
+}
+
+/* ============================================================
+   WORK: an editor window (title bar, file tabs, breadcrumb, status
+   bar) with plain project names so anyone can read it
+   ============================================================ */
+.wk-folder {
+  --chrome: color-mix(in srgb, var(--ink) 7%, var(--panel-1));
+  margin-top: clamp(24px, 3vw, 40px);
+  overflow: hidden;
+  border: var(--stroke-w) solid var(--stroke);
+  border-radius: var(--r-lg);
+  background: var(--panel-1);
+}
+.wk-titlebar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--divider);
+  background: var(--chrome);
+  color: var(--ink-3);
+  font: 400 12px var(--font-code);
+}
+.wk-lights {
+  display: flex;
+  gap: 7px;
+}
+.wk-lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px #0000001f;
+}
+.wk-lights i:nth-child(2) { background: #febc2e; }
+.wk-lights i:nth-child(3) { background: #28c840; }
+
+.wk-picker {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--divider);
+  background: color-mix(in srgb, var(--ink) 5%, var(--panel-1));
+}
+.wk-picker button,
+.wk-picker button:hover,
+.wk-picker button[aria-current] {
+  flex: none;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px 0 14px;
+  border-right: 1px solid var(--divider);
+  background: color-mix(in srgb, var(--ink) 3%, var(--panel-1));
+  color: var(--ink-3);
+  font: 400 0.84375rem/1 var(--font-sans);
+  letter-spacing: 0;
+  transition: color 200ms var(--ease), background-color 200ms var(--ease);
+}
+.wk-picker button:hover {
+  color: var(--ink);
+}
+.wk-picker button[aria-current] {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  background: var(--panel-1);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--signal);
+}
+.wk-picker button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.wk-picker button::before,
+.wk-picker button:not([aria-current])::before,
+.wk-picker button[aria-current]::before,
+.wk-picker button[aria-current]::after {
+  content: none;
+}
+.wk-file {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.wk-close {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  border-radius: 3px;
+  color: var(--ink-3);
+  font: 400 14px/1 var(--font-sans);
+  opacity: 0;
+}
+.wk-picker button[aria-current] .wk-close,
+.wk-picker button:hover .wk-close {
+  opacity: 1;
+}
+.wk-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--divider);
+  color: var(--ink-3);
+  font: 400 12px var(--font-code);
+  white-space: nowrap;
+}
+.wk-crumbs b {
+  font-weight: 400;
+  color: var(--ink);
+}
+.wk-folder .wk-stage {
+  border: 0;
+  border-radius: 0;
+}
+.wk-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  height: 28px;
+  padding: 0 14px;
+  border-top: 1px solid var(--divider);
+  background: var(--chrome);
+  color: var(--ink-2);
+  font: 400 11.5px var(--font-code);
+  white-space: nowrap;
+}
+.wk-statusbar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wk-statusbar i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ok-edge);
+  border-radius: 1px;
+  background: var(--signal);
+}
+/* phones: smaller tab labels so all four fit, no close buttons */
+@media (max-width: 599px) {
+  .wk-folder {
+    margin-top: 16px;
+  }
+  .wk-picker button,
+  .wk-picker button:hover,
+  .wk-picker button[aria-current] {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 0 6px;
+  }
+  .wk-picker .wk-mobile-name {
+    font-size: 0.75rem;
+  }
+  .wk-file {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (max-width: 379px) {
+  .wk-picker .wk-mobile-name {
+    font-size: 0.6875rem;
+  }
+  .wk-file {
+    display: none;
   }
 }
