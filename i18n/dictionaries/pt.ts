@@ -37,7 +37,7 @@ const pt: Dict = {
     verified: 'Verificado',
     role: ['Engenheiro de produto', 'Fundador do Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: '5+ anos levando produtos do briefing do CEO à produção. Entrego agentes de IA, pipelines de dados e interfaces para uma plataforma usada por 30+ empresas.',
+    bio: '5+ anos levando produtos do briefing do CEO à produção. Entrego agentes de IA, pipelines de dados e as interfaces que as pessoas usam todo dia.',
     areasLabel: 'No que eu trabalho',
     areas: {
       product: { title: 'Produto', sub: 'Estratégia, execução, impacto' },

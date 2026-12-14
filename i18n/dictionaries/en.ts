@@ -36,7 +36,7 @@ const en = {
     verified: 'Verified',
     role: ['Product engineer', 'Founder of Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: '5+ years taking products from a CEO’s first brief to production. I ship AI agents, data pipelines and the interfaces on top, for a platform used by 30+ enterprises.',
+    bio: '5+ years taking products from a CEO’s first brief to production. I ship AI agents, data pipelines and the interfaces people use every day.',
     areasLabel: 'What I work on',
     areas: {
       product: { title: 'Product', sub: 'Strategy, execution, impact' },

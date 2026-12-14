@@ -37,7 +37,7 @@ const zh: Dict = {
     verified: '已认证',
     role: ['产品工程师', 'Plan Patagonia 创始人'],
     location: '加拿大温哥华',
-    bio: '5 年多来，我把产品从 CEO 的第一份需求一路带到上线。我交付 AI 智能体、数据管道和上层界面，服务一个被 30 多家企业使用的平台。',
+    bio: '5 年多来，我把产品从 CEO 的第一份需求一路带到上线。我交付 AI 智能体、数据管道，以及人们每天使用的界面。',
     areasLabel: '我的工作领域',
     areas: {
       product: { title: '产品', sub: '策略、执行、成效' },

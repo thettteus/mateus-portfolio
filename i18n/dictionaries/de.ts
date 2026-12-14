@@ -37,7 +37,7 @@ const de: Dict = {
     verified: 'Verifiziert',
     role: ['Product Engineer', 'Gründer von Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'Seit 5+ Jahren bringe ich Produkte vom CEO-Briefing in Produktion: KI-Agenten, Datenpipelines und Oberflächen für eine Plattform mit 30+ Unternehmen.',
+    bio: 'Seit 5+ Jahren bringe ich Produkte vom CEO-Briefing in Produktion: KI-Agenten, Datenpipelines und Oberflächen, die täglich genutzt werden.',
     areasLabel: 'Woran ich arbeite',
     areas: {
       product: { title: 'Produkt', sub: 'Strategie, Umsetzung, Wirkung' },
