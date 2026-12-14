@@ -13,11 +13,14 @@ const ICONS: Record<string, ReactNode> = {
   ai: <path pathLength={1} d="M19.5 13Q23.84 24.16 35 28.5Q23.84 32.84 19.5 44Q15.16 32.84 4 28.5Q15.16 24.16 19.5 13ZM35.5 4.5Q37.74 10.26 43.5 12.5Q37.74 14.74 35.5 20.5Q33.26 14.74 27.5 12.5Q33.26 10.26 35.5 4.5Z" />,
 };
 
-const AREAS = ['product', 'engineering', 'data', 'ai'] as const;
+// rough width of the CTA row in em, so the CSS can shrink it to one line (CJK glyphs are 1em wide)
+const ems = (text: string) => [...text].reduce((w, c) => w + (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1 : 0.47), 0);
+
+const AREAS = ['product', 'ai', 'engineering', 'data'] as const;
 
 export default function Hero({ t, bookCall }: { t: Dict['hero']; bookCall: string }) {
   return (
-    <section id="top" tabIndex={-1} className="cover" aria-labelledby="hero-title" style={{ '--fit': t.titleFit } as CSSProperties}>
+    <section id="top" tabIndex={-1} className="cover" aria-labelledby="hero-title" style={{ '--fit': t.titleFit, '--cta-em': (ems(t.ask) + ems(bookCall) + 6.9).toFixed(2) } as CSSProperties}>
       <div className="container">
         <div className="cover-grid">
           <h1 className="cover-title" id="hero-title">

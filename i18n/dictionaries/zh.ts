@@ -4,7 +4,7 @@ const zh: Dict = {
   meta: {
     title: 'Matt P. S. — 产品、全栈与 AI 工程师',
     description:
-      'Matt P. S.，常驻温哥华的产品、全栈与 AI 工程师，从需求到上线全程负责。看看 Yesward、Plan Patagonia 和他的开源项目。',
+      'Matt P. S. 是常驻温哥华的全栈产品工程师、Plan Patagonia 创始人。他为开发者打造 AI 工具，包括比较代码审查结果的 WEE。',
     ogAlt: 'Matt P. S. — 产品、全栈与 AI 工程师。从模糊需求到正式上线。',
   },
 
@@ -30,14 +30,14 @@ const zh: Dict = {
   hero: {
     title: ['从模糊需求', '到正式上线。'],
     titleFit: 1,
-    dek: '产品、全栈与 AI 工程师，端到端交付。',
+    dek: '我是全栈产品工程师，也是创业者。我为开发者打造 AI 工具。',
     ask: '有问题尽管问',
     askSubject: '你好，Matt',
     portraitAlt: 'Matt P. S. 的肖像',
     verified: '已认证',
-    role: ['产品工程师', '软件、AI 与数据'],
+    role: ['产品工程师', 'Plan Patagonia 创始人'],
     location: '加拿大温哥华',
-    bio: '直接与科技公司的 CEO 合作，把产品从最初的需求一路做到上线。',
+    bio: '我直接与科技公司的 CEO 合作。我开发了 WEE，用来比较不同 AI 模型的代码审查结果。',
     areasLabel: '我的工作领域',
     areas: {
       product: { title: '产品', sub: '策略、执行、成效' },
@@ -127,13 +127,13 @@ const zh: Dict = {
     title: '我的技术栈。',
     areas: [
       { name: '编程语言', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
+      { name: 'AI', tools: ['LLM API', 'RAG', 'LangGraph', 'LangSmith', '提示词工程', '工具调用', '结构化输出', '向量嵌入', '编程智能体', 'MCP'] },
       { name: '框架', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
       { name: '数据', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', '数据管道', '查询优化'] },
       { name: '架构', tools: ['微服务', '事件驱动', '分布式系统', '后台任务', 'SDK'] },
       { name: '测试', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
       { name: '基础设施', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
       { name: '可观测性', tools: ['Prometheus', 'Grafana', 'CloudWatch', '可观测性'] },
-      { name: 'AI', tools: ['LLM API', 'RAG', 'LangGraph', 'LangSmith', '提示词工程', '工具调用', '结构化输出', '向量嵌入', '编程智能体', 'MCP'] },
     ],
   },
 
@@ -150,8 +150,10 @@ const zh: Dict = {
 
   writing: {
     title: '文章。',
-    intro: '关于工程、产品，以及这份工作里我仍在摸索的部分。',
+    intro: '开发 AI 工具让我学会如何权衡成本与技术选择。',
     minutes: '阅读约 {n} 分钟',
+    draft: '草稿',
+    draftNote: '正在写作中。',
   },
 
   essay: {

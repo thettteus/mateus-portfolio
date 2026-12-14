@@ -1,14 +1,29 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 import WorkCases, { type WorkCase } from './WorkCases';
 import { LANGS, type Locale } from '@/i18n/config';
 import { fill, type Dict } from '@/i18n/dictionaries';
 
-const shot = (src: string, alt: string, width: number, height: number) => (
-  <div className="wk-window">
-    <span className="wk-window-bar" aria-hidden="true"><i /><i /><i /></span>
-    <Image src={src} alt={alt} width={width} height={height} unoptimized />
-  </div>
+// a browser window around the media; the whole window opens the project
+const browser = (url: string, children: ReactNode) => (
+  <a className="wk-window" href={url} target="_blank" rel="noopener noreferrer">
+    <span className="wk-window-bar" aria-hidden="true">
+      <i /><i /><i />
+      <span className="wk-window-url">{url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+    </span>
+    {children}
+  </a>
 );
+
+const shot = (src: string, alt: string, width: number, height: number) => (
+  <Image src={src} alt={alt} width={width} height={height} unoptimized />
+);
+
+// mono label shrinks to fit its box (12.5px base; CJK glyphs are a full em wide)
+const fitLabel = (label: string, box: number) => {
+  const em = [...label].reduce((w, c) => w + (/[\u3000-\u9fff]/.test(c) ? 1 : 0.6), 0);
+  return { fontSize: `${Math.min(12.5, (box - 14) / em).toFixed(2)}px` };
+};
 
 const kafkaDiagram = (t: Dict['work']['kafka']) => (
   <>
@@ -42,9 +57,9 @@ const kafkaTall = (t: Dict['work']['kafka']) => (
     <text className="kf-name" x="105" y="225" textAnchor="middle">go-kafka-sdk</text>
 
     <text className="kf-note" x="253" y="196" textAnchor="middle">{t.override}</text>
-    <rect className="kf-key" x="198.5" y="205.5" width="110" height="30" />
-    <text className="kf-key-name" x="253" y="225" textAnchor="middle">{t.config}</text>
-    <path className="kf-key-line" d="M198 220.5 H180" markerEnd="url(#kf-ah-key-t)" />
+    <rect className="kf-key" x="190.5" y="205.5" width="126" height="30" />
+    <text className="kf-key-name" x="253.5" y="225" textAnchor="middle" style={fitLabel(t.config, 126)}>{t.config}</text>
+    <path className="kf-key-line" d="M190 220.5 H180" markerEnd="url(#kf-ah-key-t)" />
 
     <path className="kf-line" d="M105.5 235.5 V305" />
     <rect className="kf-ok" x="99.5" y="256.5" width="12" height="12" rx="1" />
@@ -113,7 +128,7 @@ const kafkaWide = (t: Dict['work']['kafka']) => (
 
     <path className="kf-key-line" d="M406.5 170 V62" markerEnd="url(#kf-ah-key)" />
     <rect className="kf-key" x="336.5" y="170.5" width="140" height="30" />
-    <text className="kf-key-name" x="406" y="190" textAnchor="middle">{t.config}</text>
+    <text className="kf-key-name" x="406" y="190" textAnchor="middle" style={fitLabel(t.config, 140)}>{t.config}</text>
     <text className="kf-note" x="416" y="118">{t.override}</text>
 
     <path className="kf-line" d="M612.5 300.5 H156.5 V250" markerEnd="url(#kf-ah)" />
@@ -206,9 +221,9 @@ export default async function Projects({ t, locale }: { t: Dict['work']; locale:
       lead: copy.lead,
       contribution: copy.contribution,
       links: hrefs.map((href, i) => ({ label: copy.links[i], href })) as WorkCase['links'],
-      media: image && 'alt' in copy
+      media: browser(hrefs[0], image && 'alt' in copy
         ? shot(image[0], copy.alt, image[1], image[2])
-        : kafkaDiagram(t.kafka),
+        : kafkaDiagram(t.kafka)),
     };
   }));
 

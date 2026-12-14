@@ -12,7 +12,7 @@ Portfolio of Matt P. S., product engineer. Live at [mattbuilds.io](https://mattb
 
 English lives at `/`; Portuguese, Spanish, French, German and Chinese at `/pt`, `/es`, `/fr`, `/de` and `/zh`.
 Copy is in `i18n/dictionaries/*.ts`, typed against `en.ts`, so a missing key fails the type check.
-`middleware.ts` picks the locale from the `NEXT_LOCALE` cookie or `Accept-Language`. Essays are English only.
+The site defaults to English at `/`. The `NEXT_LOCALE` cookie preserves an explicitly selected language; browser `Accept-Language` does not change the default. Essays live in `content/essays/<slug>/<locale>.tsx`, one file per language; code samples are shared in `code.ts`.
 
 ## Layout
 

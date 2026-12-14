@@ -5,7 +5,8 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import ArrowUpRight from '@/components/ui/ArrowUpRight';
 import BookCall from '@/components/ui/BookCall';
 import { BOOK } from '@/components/sections/Contact/links';
-import { LANGS, localePath, locales, type Locale } from '@/i18n/config';
+import LangMenu from '@/components/ui/LangMenu';
+import type { Locale } from '@/i18n/config';
 import type { Dict } from '@/i18n/dictionaries';
 
 // viewport.themeColor follows the OS setting only, so the manual toggle updates the meta tags itself
@@ -32,12 +33,12 @@ function bloom(from: Element | null) {
 
 const SECTIONS = ['projects', 'depth', 'toolkit', 'leverage', 'writing', 'contact'] as const;
 
-type Props = { t: Dict['nav']; bookCall: string; locale: Locale };
+// home + path let the bar work on other pages: section links go back to the home page
+type Props = { t: Dict['nav']; bookCall: string; locale: Locale; home?: string; path?: string };
 
-export default function Header({ t, bookCall, locale }: Props) {
+export default function Header({ t, bookCall, locale, home = '', path }: Props) {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [open, setOpen] = useState(false);
-  const langRef = useRef<HTMLDetailsElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const prevY = useRef(0);
   const lastVisibleY = useRef(0);
@@ -119,21 +120,6 @@ export default function Header({ t, bookCall, locale }: Props) {
     };
   }, [open]);
 
-  // the language list closes on a click elsewhere or Escape
-  useEffect(() => {
-    const close = (e: Event) => {
-      const lang = langRef.current;
-      if (!lang?.open) return;
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !lang.contains(e.target as Node)) lang.open = false;
-    };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', close);
-    return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', close);
-    };
-  }, []);
-
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -177,11 +163,11 @@ export default function Header({ t, bookCall, locale }: Props) {
     <header ref={headerRef} className={`topbar${open ? ' is-open' : ''}`}>
       <motion.span className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <div className="container topbar-inner">
-        <a className="tb-logo" href="#top" onClick={() => setOpen(false)}>Matt P. S.</a>
+        <a className="tb-logo" href={`${home}#top`} onClick={() => setOpen(false)}>Matt P. S.</a>
 
         <nav className="nav" id="site-nav" aria-label={t.sections}>
           {SECTIONS.map((id) => (
-            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t.links[id]}</a>
+            <a key={id} href={`${home}#${id}`} onClick={() => setOpen(false)}>{t.links[id]}</a>
           ))}
           <div className="nav-foot" onClick={() => setOpen(false)}>
             <BookCall href={BOOK} size="md" external>{bookCall}</BookCall>
@@ -199,24 +185,7 @@ export default function Header({ t, bookCall, locale }: Props) {
           >
             {open ? t.close : t.menu}
           </button>
-          <details className="lang" ref={langRef}>
-            <summary aria-label={`${t.language}: ${LANGS[locale].name}`}>{locale.toUpperCase()}</summary>
-            <ul>
-              {locales.map((l) => (
-                <li key={l}>
-                  <a
-                    href={localePath(l)}
-                    hrefLang={LANGS[l].tag}
-                    lang={LANGS[l].tag}
-                    aria-current={l === locale ? 'true' : undefined}
-                    onClick={() => { document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`; }}
-                  >
-                    {LANGS[l].name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
+          <LangMenu locale={locale} path={path} label={t.language} summary={locale.toUpperCase()} />
           <button
             className="theme-toggle"
             type="button"

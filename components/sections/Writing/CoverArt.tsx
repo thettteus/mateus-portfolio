@@ -1,7 +1,7 @@
 // line art for the essay covers; stroke colour comes from currentColor
 export default function CoverArt({ profile }: { profile: boolean }) {
   return (
-    <svg viewBox="0 0 360 340" className="wr-art" fill="none" stroke="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 360 340" preserveAspectRatio="xMidYMin slice" className="wr-art" fill="none" stroke="currentColor" aria-hidden="true">
       {profile ? (
         <>
           <defs>
@@ -23,6 +23,7 @@ export default function CoverArt({ profile }: { profile: boolean }) {
             return (
               <path
                 key={i}
+                style={{ transitionDelay: `${i * 3}ms` }}
                 d={`M-20 ${y} C55 ${y - 4 - 170*t} 90 ${y + 66*t} 166 ${y - 60 + 60*t}
                     S260 ${y - 116 + 10*t} 382 ${y - 35 - 68*t}`}
                 strokeWidth={0.9 + t * 0.65}
@@ -32,28 +33,6 @@ export default function CoverArt({ profile }: { profile: boolean }) {
           })}
         </>
       )}
-    </svg>
-  );
-}
-
-export function LoadingArt() {
-  return (
-    <svg viewBox="0 0 360 340" className="wr-loading-art" fill="currentColor" aria-hidden="true">
-      <g className="wr-loading-dots">
-        {Array.from({ length: 12 }, (_, i) => {
-          const angle = (i / 12) * Math.PI * 2;
-          const radius = 52;
-          return (
-            <circle
-              key={i}
-              cx={180 + Math.sin(angle) * radius}
-              cy={170 - Math.cos(angle) * radius}
-              r={i % 3 === 0 ? 3.5 : 2.8}
-              opacity={0.22 + (i / 11) * 0.78}
-            />
-          );
-        })}
-      </g>
     </svg>
   );
 }

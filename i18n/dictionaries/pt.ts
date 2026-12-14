@@ -4,7 +4,7 @@ const pt: Dict = {
   meta: {
     title: 'Matt P. S. — Engenheiro de Produto, Full-stack e IA',
     description:
-      'Matt P. S. é engenheiro de produto, full-stack e IA em Vancouver e entrega de ponta a ponta. Conheça Yesward, Plan Patagonia e projetos open source.',
+      'Matt P. S. é engenheiro de produto full-stack em Vancouver e fundador do Plan Patagonia. Cria ferramentas de IA como o WEE para avaliar revisões de código.',
     ogAlt: 'Matt P. S. — Engenheiro de Produto, Full-stack e IA. Da ambiguidade à produção.',
   },
 
@@ -30,14 +30,14 @@ const pt: Dict = {
   hero: {
     title: ['Da ambiguidade', 'à produção.'],
     titleFit: 0.95,
-    dek: 'Engenheiro de produto, full-stack e IA que entrega de ponta a ponta.',
+    dek: 'Sou engenheiro de produto full-stack e fundador. Crio ferramentas de IA para quem desenvolve software.',
     ask: 'Pergunte o que quiser',
     askSubject: 'Olá, Matt',
     portraitAlt: 'Retrato de Matt P. S.',
     verified: 'Verificado',
-    role: ['Engenheiro de produto', 'Software, IA e dados'],
+    role: ['Engenheiro de produto', 'Fundador do Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'Trabalha direto com CEOs de empresas de tecnologia, levando produtos do primeiro briefing até a produção.',
+    bio: 'Trabalho direto com CEOs de tecnologia. Criei o WEE para comparar como modelos de IA revisam código.',
     areasLabel: 'No que eu trabalho',
     areas: {
       product: { title: 'Produto', sub: 'Estratégia, execução, impacto' },
@@ -127,13 +127,13 @@ const pt: Dict = {
     title: 'Com o que eu construo.',
     areas: [
       { name: 'Linguagens', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
+      { name: 'IA', tools: ['APIs de LLM', 'RAG', 'LangGraph', 'LangSmith', 'Prompt engineering', 'Tool calling', 'Structured outputs', 'Embeddings', 'Agentes de código', 'MCP'] },
       { name: 'Frameworks', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
       { name: 'Dados', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', 'Pipelines de dados', 'Otimização de queries'] },
       { name: 'Arquitetura', tools: ['Microsserviços', 'Event-driven', 'Sistemas distribuídos', 'Workers em background', 'SDKs'] },
       { name: 'Testes', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
       { name: 'Infraestrutura', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
       { name: 'Observabilidade', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'Observabilidade'] },
-      { name: 'IA', tools: ['APIs de LLM', 'RAG', 'LangGraph', 'LangSmith', 'Prompt engineering', 'Tool calling', 'Structured outputs', 'Embeddings', 'Agentes de código', 'MCP'] },
     ],
   },
 
@@ -150,8 +150,10 @@ const pt: Dict = {
 
   writing: {
     title: 'Textos.',
-    intro: 'Sobre engenharia, produto e as partes do trabalho que ainda estou descobrindo.',
+    intro: 'O que aprendi criando ferramentas de IA e decidindo quando vale a pena usá-las.',
     minutes: '{n} min de leitura',
+    draft: 'Em rascunho',
+    draftNote: 'Texto em andamento.',
   },
 
   essay: {

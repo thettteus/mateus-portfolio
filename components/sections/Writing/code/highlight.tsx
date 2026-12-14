@@ -36,8 +36,8 @@ function tokenize(line: string, lang: Lang, depth: { n: number }): Tok[] {
       else if (CONSTANTS.has(id)) c = 'con';
       else if (/^\s*\(/.test(rest)) c = 'fn';
       else if (lang === 'py' ? depth.n > 0 && /^\s*=(?!=)/.test(rest) : /^\s*:(?!=)/.test(rest) && prev?.v !== '?' && prev?.c !== 'kw') c = 'attr';
+      else if (prev?.v === '.' && !/^\s*\{/.test(rest)) c = 'prop';
       else if (BUILTIN_TYPES.has(id) || /^[A-Z]/.test(id)) c = lang === 'py' && /^[A-Z_\d]+$/.test(id) ? 'con' : 'ty';
-      else if (prev?.v === '.') c = 'prop';
       out.push({ c, v });
     } else {
       if ('([{'.includes(v)) depth.n++;

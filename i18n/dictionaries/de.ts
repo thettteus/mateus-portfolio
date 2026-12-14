@@ -4,7 +4,7 @@ const de: Dict = {
   meta: {
     title: 'Matt P. S. — Product-, Full-Stack- und KI-Engineer',
     description:
-      'Matt P. S. ist Product-, Full-Stack- und KI-Engineer in Vancouver und baut Produkte end-to-end. Zu sehen: Yesward, Plan Patagonia und Open Source.',
+      'Matt P. S. ist Full-Stack-Produktentwickler in Vancouver und Gründer von Plan Patagonia. Er entwickelt KI-Tools wie WEE für den Vergleich von Code-Reviews.',
     ogAlt: 'Matt P. S. — Product-, Full-Stack- und KI-Engineer. Vom Unklaren in Produktion.',
   },
 
@@ -30,14 +30,14 @@ const de: Dict = {
   hero: {
     title: ['Vom Unklaren', 'in Produktion.'],
     titleFit: 1,
-    dek: 'Product-, Full-Stack- und KI-Engineer, der von der Idee bis zum Release liefert.',
+    dek: 'Ich bin Full-Stack-Produktentwickler und Gründer. Ich baue KI-Tools für Entwickler.',
     ask: 'Frag mich alles',
     askSubject: 'Hallo Matt',
     portraitAlt: 'Porträt von Matt P. S.',
     verified: 'Verifiziert',
-    role: ['Product Engineer', 'Software, KI und Daten'],
+    role: ['Product Engineer', 'Gründer von Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'Arbeitet direkt mit CEOs von Tech-Unternehmen und bringt Produkte vom ersten Briefing bis in Produktion.',
+    bio: 'Ich arbeite direkt mit Tech-CEOs. Mit meinem Tool WEE vergleiche ich Code-Reviews verschiedener KI-Modelle.',
     areasLabel: 'Woran ich arbeite',
     areas: {
       product: { title: 'Produkt', sub: 'Strategie, Umsetzung, Wirkung' },
@@ -127,13 +127,13 @@ const de: Dict = {
     title: 'Womit ich baue.',
     areas: [
       { name: 'Sprachen', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
+      { name: 'KI', tools: ['LLM-APIs', 'RAG', 'LangGraph', 'LangSmith', 'Prompt Engineering', 'Tool Calling', 'Structured Outputs', 'Embeddings', 'Code-Agenten', 'MCP'] },
       { name: 'Frameworks', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
       { name: 'Daten', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', 'Datenpipelines', 'Query-Optimierung'] },
       { name: 'Architektur', tools: ['Microservices', 'Event-driven', 'Verteilte Systeme', 'Background-Worker', 'SDKs'] },
       { name: 'Testing', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
       { name: 'Infrastruktur', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
       { name: 'Observability', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'Observability'] },
-      { name: 'KI', tools: ['LLM-APIs', 'RAG', 'LangGraph', 'LangSmith', 'Prompt Engineering', 'Tool Calling', 'Structured Outputs', 'Embeddings', 'Code-Agenten', 'MCP'] },
     ],
   },
 
@@ -150,8 +150,10 @@ const de: Dict = {
 
   writing: {
     title: 'Essays.',
-    intro: 'Über Engineering, Produkt und die Seiten des Jobs, die ich selbst noch herausfinde.',
+    intro: 'Was ich beim Bau von KI-Tools über Kosten und technische Entscheidungen gelernt habe.',
     minutes: '{n} Min. Lesezeit',
+    draft: 'Entwurf',
+    draftNote: 'Wird gerade geschrieben.',
   },
 
   essay: {

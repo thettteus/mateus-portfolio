@@ -2,7 +2,7 @@ const en = {
   meta: {
     title: 'Matt P. S. — Product, Full-stack & AI Engineer',
     description:
-      'Matt P. S. is a product, full-stack and AI engineer in Vancouver who ships end to end. Explore Yesward, Plan Patagonia and open-source work.',
+      'Matt P. S. is a full-stack product engineer and founder of Plan Patagonia in Vancouver. He builds AI tools for developers, including WEE for evaluating code reviews.',
     ogAlt: 'Matt P. S. — Product, Full-stack & AI Engineer. From ambiguity to production.',
   },
 
@@ -29,14 +29,14 @@ const en = {
     title: ['From ambiguity', 'to production.'],
     // scales the headline so its longest line fits the column like the English one
     titleFit: 1,
-    dek: 'Product, full-stack and AI engineer who ships end to end.',
+    dek: 'I’m a full-stack product engineer and founder. I build AI tools for developers.',
     ask: 'Ask me anything',
     askSubject: 'Hello Matt',
     portraitAlt: 'Portrait of Matt P. S.',
     verified: 'Verified',
-    role: ['Product engineer', 'Software, AI and data'],
+    role: ['Product engineer', 'Founder of Plan Patagonia'],
     location: 'Vancouver, BC',
-    bio: 'Works directly with CEOs of tech companies, taking products from the first brief to production.',
+    bio: 'I work directly with tech CEOs. I also built WEE to compare how AI models review code.',
     areasLabel: 'What I work on',
     areas: {
       product: { title: 'Product', sub: 'Strategy, execution, impact' },
@@ -126,13 +126,13 @@ const en = {
     title: 'What I build with.',
     areas: [
       { name: 'Languages', tools: ['TypeScript', 'Python', 'Go', 'PHP', 'Bash'] },
+      { name: 'AI', tools: ['LLM APIs', 'RAG', 'LangGraph', 'LangSmith', 'Prompt engineering', 'Tool calling', 'Structured outputs', 'Embeddings', 'Code agents', 'MCP'] },
       { name: 'Frameworks', tools: ['Node.js', 'React', 'Next.js', 'FastAPI', 'Prisma'] },
       { name: 'Data', tools: ['PostgreSQL', 'MySQL', 'Redis', 'Kafka', 'Polars', 'Data pipelines', 'Query optimization'] },
       { name: 'Architecture', tools: ['Microservices', 'Event-driven', 'Distributed systems', 'Background workers', 'SDKs'] },
       { name: 'Testing', tools: ['pytest', 'Jest', 'go test', 'Playwright', 'Selenium'] },
       { name: 'Infrastructure', tools: ['Linux', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Cloudflare', 'CI/CD'] },
       { name: 'Observability', tools: ['Prometheus', 'Grafana', 'CloudWatch', 'Observability'] },
-      { name: 'AI', tools: ['LLM APIs', 'RAG', 'LangGraph', 'LangSmith', 'Prompt engineering', 'Tool calling', 'Structured outputs', 'Embeddings', 'Code agents', 'MCP'] },
     ],
   },
 
@@ -149,8 +149,10 @@ const en = {
 
   writing: {
     title: 'Essays.',
-    intro: 'On engineering, product, and the parts of the job I’m still figuring out.',
+    intro: 'What building AI tools has taught me about software, cost and judgment.',
     minutes: '{n} min read',
+    draft: 'In draft',
+    draftNote: 'Writing in progress.',
   },
 
   essay: {
