@@ -1,39 +1,35 @@
-# Matt P. S. — Product Engineer portfolio
+# mattbuilds.io
 
-I build the systems that let products ship faster — not a list of skills, but the leverage
-behind them. Every project card is a proof point: a real repo, a real trade-off, a real decision.
-Built fast with AI in the loop; finished slow by hand.
+Portfolio of Matt P. S., product engineer. Live at [mattbuilds.io](https://mattbuilds.io).
 
 ## Stack
 
-- **Next.js 15** (App Router, static generation) + **React 19** + **TypeScript**
-- **SCSS design system** — one token-driven file, light/dark themes, no CSS-in-JS
-- **Framer Motion** for scroll reveals and staggered entrances (respects `prefers-reduced-motion`)
-- Helvetica system font throughout — no separate display/mono web fonts
+- Next.js 15 (App Router, static pages), React 19, TypeScript
+- SCSS: one token file, light and dark themes, no CSS framework
+- Diagrams and canvas drawings are hand-written SVG and Canvas 2D
 
-## Sections
+## Languages
 
-Hero → Marquee → Depth (range across the stack) → Projects (public/open-source work, framed as
-problem → decision → impact) → Process (how I work, end to end) → AI Leverage (judgment vs.
-AI-driven speed, and the harness that scales it) → Writing (long-form) → Contact. Plus one
-standalone article route under `/writing/[slug]`.
+English lives at `/`; Portuguese, Spanish, French, German and Chinese at `/pt`, `/es`, `/fr`, `/de` and `/zh`.
+Copy is in `i18n/dictionaries/*.ts`, typed against `en.ts`, so a missing key fails the type check.
+`middleware.ts` picks the locale from the `NEXT_LOCALE` cookie or `Accept-Language`. Essays are English only.
 
-## Details that matter
+## Layout
 
-- Every generative diagram — the isometric stack in Depth, the orbit walkthrough in Process, the
-  refraction motif in AI Leverage — is hand-built SVG/CSS, no stock art or charting library
-- The Hero's real GitHub commit graph pulls live from the GitHub GraphQL API — proof, not
-  decoration. Falls back to a generative plus-grid when no `GITHUB_TOKEN` is configured
-- Theme switch with zero flash — inline script resolves the theme before first paint
-- JSON-LD, OpenGraph, sitemap, semantic landmarks — SEO and accessibility as features, not afterthoughts
-- ~155 kB first load, fully static
+```
+app/[locale]/          page, layout, essays
+app/sitemap.ts         sitemap with hreflang alternates
+components/sections/   one folder per page section
+i18n/                  locales, dictionaries, path helpers
+styles/base/           globals.scss
+public/llms.txt        plain-text summary for LLM crawlers
+```
 
 ## Run
 
 ```bash
 npm install
-npm run dev        # content edits
-npm run dev:clean  # after structural file changes (clears .next)
+npm run dev
 ```
 
-Deployed on [Vercel](https://vercel.com).
+`GITHUB_TOKEN` (optional) raises the GitHub API limit for the "updated" dates on project cards.

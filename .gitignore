@@ -4,3 +4,5 @@ node_modules/
 .next-dev/
 .claude
 .env
+*.tsbuildinfo
+mocks/

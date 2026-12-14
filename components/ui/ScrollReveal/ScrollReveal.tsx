@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 
 export default function ScrollReveal() {
   useEffect(() => {
-    const NAV_SECTIONS = ['depth', 'projects', 'leverage', 'writing', 'contact'];
+    const NAV_SECTIONS = ['projects', 'depth', 'toolkit', 'leverage', 'writing', 'contact'];
 
     const updateActive = () => {
       const y = window.scrollY + 120;

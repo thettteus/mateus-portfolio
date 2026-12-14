@@ -1,18 +1,14 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import BookCall from '@/components/ui/BookCall';
+import { BOOK, EMAIL, GITHUB, LINKEDIN } from './links';
+import type { Dict } from '@/i18n/dictionaries';
 
-const EMAIL = 'mateuspdasilva369@gmail.com';
-const BOOK = 'https://calendly.com/mateuspdasilva369/1-1-meeting';
 const RESUME = '/assets/files/mateus_resume.pdf';
 const TIME_ZONE = 'America/Vancouver';
 const NAME = 'Matt P. S.';
 
-/**
- * Contact — the last screen of the site: the ask, one filled button, who this
- * is for, the footer columns, and the name set as large as the page allows.
- */
-export default function Contact() {
+export default function Contact({ t }: { t: Dict['contact'] }) {
   const root = useRef<HTMLElement>(null);
   const main = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLParagraphElement>(null);
@@ -21,8 +17,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef(0);
 
-
-  // fit the name to the full width of the page
+  // scale the wordmark to the container width
   useEffect(() => {
     const m = mark.current, s = inner.current;
     if (!m || !s || !root.current) return;
@@ -37,7 +32,6 @@ export default function Contact() {
     return () => ro.disconnect();
   }, []);
 
-  // local time
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TIME_ZONE });
     let t = 0;
@@ -69,77 +63,71 @@ export default function Contact() {
   return (
     <footer className="contact" id="contact" aria-labelledby="contact-title" ref={root}>
       <div className="container">
-        <div className="wk-grid">
+        <div className="wk-grid c-panel surface">
           <div className="c-main" ref={main}>
             <h2 id="contact-title">
-              <span className="line ask">Have a solution worth building?</span>
-              <span className="line"><b>Let’s turn it into a product.</b></span>
+              <span className="line ask">{t.ask}</span>
+              <span className="line"><b>{t.talk}</b></span>
             </h2>
-            <p className="c-lead">From discovery and architecture to implementation and production. One engineer, end-to-end ownership.</p>
+            <p className="c-lead">{t.lead}</p>
 
             <div className="c-actions">
               <div className="c-do">
-                <BookCall href={BOOK} size="lg" external>Book a 30-minute intro call</BookCall>
+                <BookCall href={BOOK} size="lg" external>{t.bookIntro}</BookCall>
                 <span className="c-email">
-                  <span className="or">or</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg>
                   <a className="c-quiet" href={`mailto:${EMAIL}`}>{EMAIL}</a>
                   <button className="c-copy" type="button" onClick={copy} data-done={copied || undefined}>
-                    {copied ? 'Copied' : 'Copy'}
+                    {copied ? t.copied : t.copy}
                   </button>
                 </span>
               </div>
-              <p className="c-do-note">30 minutes, no prep needed.</p>
+              <p className="c-do-note">{t.note}</p>
             </div>
           </div>
 
-          <aside className="c-side" aria-label="Fit">
+          <aside className="c-side card" aria-label={t.fit}>
             <section>
-              <h3>Best fit</h3>
+              <h3>{t.bestFit}</h3>
               <ul>
-                <li>Early-stage companies</li>
-                <li>Product-focused engineering</li>
-                <li>AI-enabled products</li>
-                <li>Complex business workflows</li>
-                <li>0 to 1, and scaling products</li>
+                {t.bestFitItems.map(item => <li key={item}>{item}</li>)}
               </ul>
             </section>
             <section>
-              <h3>Open to</h3>
+              <h3>{t.openTo}</h3>
               <ul>
-                <li>Founding Engineer roles</li>
-                <li>Product Engineer roles</li>
-                <li>Software Engineer roles</li>
+                {t.openToItems.map(item => <li key={item}>{item}</li>)}
               </ul>
             </section>
             <section>
-              <h3>Speaks</h3>
-              <p>English, Spanish, Portuguese</p>
+              <h3>{t.speaks}</h3>
+              <p>{t.speaksValue}</p>
             </section>
           </aside>
         </div>
 
-        <nav className="c-foot wk-grid" aria-label="Footer">
+        <nav className="c-foot wk-grid" aria-label={t.footer}>
           <div className="f-col">
-            <h3>Based in</h3>
-            <p>Vancouver</p>
-            <p className="sub"><time dateTime={clock?.iso}>{clock?.text ?? '--:--'}</time> local time</p>
+            <h3>{t.basedIn}</h3>
+            <p>{t.city}</p>
+            <p className="sub"><time dateTime={clock?.iso}>{clock?.text ?? '--:--'}</time> {t.localTime}</p>
           </div>
           <div className="f-col">
-            <h3>Elsewhere</h3>
+            <h3>{t.elsewhere}</h3>
             <ul>
-              <li><a className="f-link" href="https://github.com/thettteus" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a className="f-link" href="https://www.linkedin.com/in/mateuspdasilva" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a className="f-link" href={RESUME} target="_blank" rel="noopener noreferrer">Résumé (PDF)</a></li>
+              <li><a className="f-link" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a className="f-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a className="f-link" href={RESUME} target="_blank" rel="noopener noreferrer">{t.resume}</a></li>
             </ul>
           </div>
           <div className="f-col">
-            <h3>Colophon</h3>
-            <p>Set in Helvetica Neue.</p>
-            <p className="sub">Designed and built by hand.</p>
+            <h3>{t.colophon}</h3>
+            <p>{t.setIn}</p>
+            <p className="sub">{t.byHand}</p>
           </div>
           <div className="f-col f-end">
             <a className="f-top" href="#top">
-              <span>Back to top</span>
+              <span>{t.backToTop}</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M6 10.5V1.5M2 5.5l4-4 4 4" />
               </svg>
@@ -155,7 +143,7 @@ export default function Contact() {
             ))}
           </span>
         </p>
-        <p className="sr-only" aria-live="polite">{copied ? 'E-mail copied' : ''}</p>
+        <p className="sr-only" aria-live="polite">{copied ? t.emailCopied : ''}</p>
       </div>
     </footer>
   );

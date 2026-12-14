@@ -1,64 +1,176 @@
-import { type ReactNode } from 'react';
+'use client';
+
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Touch } from 'react';
 import ArrowUpRight from '@/components/ui/ArrowUpRight';
-import BookCall from '@/components/ui/BookCall';
+import type { Dict } from '@/i18n/dictionaries';
 
 export type WorkCase = {
   id: string;
   name: string;
+  shortName?: string;
+  mobileName?: string;
   role: string;
-  type: string;
-  status?: string;
-  live?: boolean;
+  status: string;
   lead: string;
-  call?: { label: string; text: ReactNode };
+  contribution: string;
   stack: string[];
-  links: { label: string; href: string }[];
+  links: [ProjectLink, ...ProjectLink[]];
   media: ReactNode;
-  mediaClass?: string;
 };
 
-export default function WorkCases({ cases }: { cases: WorkCase[] }) {
-  return (
-    <ol className="wk-cases">
-      {cases.map((c, index) => (
-        <li className="wk-case" key={c.id}>
-          <article className="wk-project" aria-labelledby={`case-${c.id}-title`}>
-            <div className="wk-text">
-              <p className="wk-eyebrow"><span>{String(index + 1).padStart(2, '0')}</span>{c.type}</p>
-              <h3 id={`case-${c.id}-title`}>{c.name}</h3>
-              <p className="wk-role">{c.role}</p>
-              <p className="wk-lead">{c.lead}</p>
-              <ul className="wk-stack" aria-label="Built with">
-                {c.stack.map(tech => <li key={tech}>{tech}</li>)}
-              </ul>
-              <div className="wk-links">
-                {c.links.map((link, i) =>
-                  // the first link is the same green pill as "Book a call";
-                  // the arrows are drawn, never the ↗ glyph (iOS turns it into an emoji)
-                  i === 0 ? (
-                    <BookCall key={link.label} href={link.href} size="sm" external>{link.label}</BookCall>
-                  ) : (
-                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                      {link.label}<ArrowUpRight />
-                    </a>
-                  ),
-                )}
-              </div>
+type ProjectLink = { label: string; href: string };
 
-            </div>
-            <figure className="wk-visual">
-              <div className={`wk-media${c.mediaClass ? ` ${c.mediaClass}` : ''}`}>{c.media}</div>
-              <figcaption><span>{c.name}</span>{c.status && <span>{c.live && <i className="wk-live" aria-hidden="true" />}{c.status}</span>}</figcaption>
-              {c.call && (
-                <div className="wk-detail">
-                  <span className="wk-detail-label">{c.call.label === 'My role' ? 'What I built' : 'Behind the build'}</span>
-                  <p>{c.call.text}</p>
-                </div>
+export default function WorkCases({ cases, t }: { cases: WorkCase[]; t: Dict['work'] }) {
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const picker = useRef<HTMLDivElement>(null);
+  const touch = useRef<Touch | null>(null);
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const followPreference = () => setAuto(!motion.matches);
+    followPreference();
+    motion.addEventListener('change', followPreference);
+
+    let inView = false;
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.4;
+      update();
+    }, { threshold: 0.4 });
+    if (stage.current) observer.observe(stage.current);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      motion.removeEventListener('change', followPreference);
+      document.removeEventListener('visibilitychange', update);
+      observer.disconnect();
+    };
+  }, []);
+
+  const wrap = (index: number) => (index + cases.length) % cases.length;
+  const select = (index: number) => setActive(wrap(index));
+  // on phones the arrows sit under the folder, so a step scrolls the new title back into view
+  const step = (by: number) => {
+    select(active + by);
+    const top = stage.current?.closest('.wk-carousel');
+    if (top && top.getBoundingClientRect().top < 0) {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      top.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    setAuto(false);
+    const next = wrap(active + (event.key === 'ArrowRight' ? 1 : -1));
+    select(next);
+    if (picker.current?.contains(event.target as Node)) {
+      picker.current.querySelectorAll('button')[next].focus();
+    }
+  };
+
+  return (
+    <div
+      className="wk-carousel"
+      role="group"
+      aria-roledescription="carousel"
+      aria-labelledby="work-title"
+      data-running={auto && visible}
+    >
+      <div className="wk-top">
+        <h2 id="work-title"><b>{t.title}</b></h2>
+        <div className="wk-controls" onKeyDown={onKeyDown}>
+          <button type="button" aria-label={t.previous} onClick={() => step(-1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10 6l-6 6 6 6" /></svg>
+          </button>
+          <button type="button" aria-label={auto ? t.pause : t.play}
+            title={auto ? t.pause : t.play}
+            onClick={() => setAuto(!auto)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {auto ? <path d="M9 6v12M15 6v12" strokeWidth="3" /> : <path d="M7 5v14l11-7Z" fill="currentColor" />}
+            </svg>
+          </button>
+          <button type="button" aria-label={t.next} onClick={() => step(1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-6 6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+      <div className="wk-folder">
+        <div className="wk-picker" ref={picker} role="group" aria-label={t.choose}
+          onKeyDown={onKeyDown} onFocus={event => {
+            if (event.target.matches(':focus-visible')) setAuto(false);
+          }}>
+          {cases.map((project, i) => (
+            <button key={project.id} type="button"
+              aria-current={active === i ? 'true' : undefined} onClick={() => select(i)}>
+              <span>{project.shortName ?? project.name}</span>
+              <span className="wk-mobile-name">{project.mobileName ?? project.shortName ?? project.name}</span>
+              {active === i && (
+                <i aria-hidden="true" onAnimationEnd={() => setActive(wrap(active + 1))} />
               )}
-            </figure>
-          </article>
-        </li>
-      ))}
-    </ol>
+            </button>
+          ))}
+        </div>
+
+        <div className="wk-stage" ref={stage} aria-live={auto ? 'off' : 'polite'}
+          onFocus={() => setAuto(false)}
+          onTouchStart={event => { touch.current = event.touches.length === 1 ? event.touches[0] : null; }}
+          onTouchCancel={() => { touch.current = null; }}
+          onTouchEnd={event => {
+            if (!touch.current) return;
+            const dx = event.changedTouches[0].clientX - touch.current.clientX;
+            const dy = event.changedTouches[0].clientY - touch.current.clientY;
+            touch.current = null;
+            if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) select(active + (dx < 0 ? 1 : -1));
+          }}>
+          {cases.map((project, i) => (
+            <article key={project.id} className="wk-project" data-project={project.id}
+              aria-labelledby={`case-${project.id}`} inert={active !== i} aria-hidden={active !== i}>
+              <div className="wk-sheet">
+                <h3 id={`case-${project.id}`}>{project.name}</h3>
+                <figure className="wk-media">{project.media}</figure>
+                <p className="wk-lead">{project.lead}</p>
+              </div>
+              <div className="wk-facts">
+                <dl className="wk-role">
+                  <div>
+                    <dt>{t.role}</dt>
+                    <dd>{project.role}</dd>
+                  </div>
+                </dl>
+                <dl className="wk-spec">
+                  <div>
+                    <dt>{t.status}</dt>
+                    <dd>{project.status}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.built}</dt>
+                    <dd>{project.contribution}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.stack}</dt>
+                    <dd>
+                      <ul className="wk-chips">
+                        {project.stack.map(tool => <li key={tool} className="chip">{tool}</li>)}
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+                <div className="wk-links">
+                  {project.links.map(link => (
+                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                      <ArrowUpRight />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

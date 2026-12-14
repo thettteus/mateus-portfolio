@@ -4,19 +4,18 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react
 import { motion, useScroll, useSpring } from 'framer-motion';
 import ArrowUpRight from '@/components/ui/ArrowUpRight';
 import BookCall from '@/components/ui/BookCall';
+import { BOOK } from '@/components/sections/Contact/links';
+import { LANGS, localePath, locales, type Locale } from '@/i18n/config';
+import type { Dict } from '@/i18n/dictionaries';
 
-// Next.js's viewport.themeColor only tracks OS prefers-color-scheme, not this
-// site's manual toggle — override the rendered meta tags so the iOS status
-// bar / Dynamic Island area matches whichever theme is actually active.
+// viewport.themeColor follows the OS setting only, so the manual toggle updates the meta tags itself
 function syncThemeColorMeta(theme: 'light' | 'dark') {
-  const color = theme === 'dark' ? '#161718' : '#f5f5f3';
+  const color = theme === 'dark' ? '#101110' : '#f8f9f6';
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
 }
 
-// The theme change blooms out of the toggle: the new theme's snapshot is
-// masked by a soft radial gradient (solid to BLOOM_CORE of its radius, then
-// feathered to nothing) that grows from the button until it covers the
-// farthest corner. No hard edge, no shape: the new light just spreads.
+// theme switch: a radial mask (solid to BLOOM_CORE, then feathered) grows from
+// the toggle over the new theme's view-transition snapshot until it covers every corner
 const BLOOM_CORE = 0.7;
 const BLOOM_MS = 1000;
 function bloom(from: Element | null) {
@@ -24,23 +23,21 @@ function bloom(from: Element | null) {
   const x = r ? r.left + r.width / 2 : innerWidth - 40;
   const y = r ? r.top + r.height / 2 : 40;
   const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  const d = (2 * reach) / BLOOM_CORE; // the solid core alone reaches every corner
+  const d = (2 * reach) / BLOOM_CORE;
   return {
     maskSize: ['0px 0px', `${d}px ${d}px`],
     maskPosition: [`${x}px ${y}px`, `${x - d / 2}px ${y - d / 2}px`],
   };
 }
 
-const LINKS = [
-  { href: '#depth', label: 'Stack' },
-  { href: '#projects', label: 'Work' },
-  { href: '#leverage', label: 'Leverage' },
-  { href: '#writing', label: 'Writing' },
-];
+const SECTIONS = ['projects', 'depth', 'toolkit', 'leverage', 'writing', 'contact'] as const;
 
-export default function Header() {
+type Props = { t: Dict['nav']; bookCall: string; locale: Locale };
+
+export default function Header({ t, bookCall, locale }: Props) {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [open, setOpen] = useState(false);
+  const langRef = useRef<HTMLDetailsElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const prevY = useRef(0);
   const lastVisibleY = useRef(0);
@@ -49,13 +46,9 @@ export default function Header() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
 
-  // Keep openRef in sync so the scroll handler can read it without a stale closure.
   useEffect(() => { openRef.current = open; }, [open]);
 
-  // Reveal only when the reader scrolls up on purpose (wheel up, a finger
-  // dragging down, the up keys); hide while scrolling down. The pinned scenes
-  // nudge the page back to hold a step, and that must not count as going up.
-  // Direct DOM manipulation avoids React batching delays.
+  // show the bar only on a deliberate scroll up (wheel, touch drag or keys), hide it on the way down
   useEffect(() => {
     let upAt = -1e9;
     let touchY = 0;
@@ -70,8 +63,7 @@ export default function Header() {
       const header = headerRef.current;
       if (!header) return;
       const y = window.scrollY;
-      // the bar's hairline only appears once there is page under it; an
-      // attribute, not a class, so React's className updates never clear it
+      // an attribute, not a class, so React's className updates don't clear it
       header.toggleAttribute('data-scrolled', y > 8);
       if (openRef.current) return;
       const prev = prevY.current;
@@ -107,14 +99,13 @@ export default function Header() {
       syncThemeColorMeta(t);
     };
     apply(stored ?? (media.matches ? 'dark' : 'light'));
-    if (stored) return; // explicit choice already made — stop following the OS setting
+    if (stored) return;
     const onChange = (e: MediaQueryListEvent) => apply(e.matches ? 'dark' : 'light');
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
   }, []);
 
-  // While the menu sheet is open the page under it doesn't scroll, and
-  // growing past the phone layout closes it.
+  // lock page scroll while the menu sheet is open; close it when the layout widens
   useEffect(() => {
     if (!open) return;
     const html = document.documentElement;
@@ -128,7 +119,21 @@ export default function Header() {
     };
   }, [open]);
 
-  // Close the mobile menu on Escape.
+  // the language list closes on a click elsewhere or Escape
+  useEffect(() => {
+    const close = (e: Event) => {
+      const lang = langRef.current;
+      if (!lang?.open) return;
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !lang.contains(e.target as Node)) lang.open = false;
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -150,7 +155,7 @@ export default function Header() {
     };
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // no sweep available: the colours ease across, then every other transition is back
+      // no View Transitions API: cross-fade colours instead
       html.classList.add('theme-switching');
       clearTimeout(switchTimer.current);
       switchTimer.current = window.setTimeout(() => html.classList.remove('theme-switching'), 400);
@@ -174,18 +179,17 @@ export default function Header() {
       <div className="container topbar-inner">
         <a className="tb-logo" href="#top" onClick={() => setOpen(false)}>Matt P. S.</a>
 
-        <nav className="nav" id="site-nav" aria-label="Page sections">
-          {LINKS.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+        <nav className="nav" id="site-nav" aria-label={t.sections}>
+          {SECTIONS.map((id) => (
+            <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t.links[id]}</a>
           ))}
-          {/* phones: the menu sheet ends on the one call to action */}
           <div className="nav-foot" onClick={() => setOpen(false)}>
-            <BookCall href="#contact" size="md" />
+            <BookCall href={BOOK} size="md" external>{bookCall}</BookCall>
           </div>
         </nav>
 
         <div className="topbar-right">
-          <a className="tb-cta" href="#contact">Book a call<ArrowUpRight /></a>
+          <a className="tb-cta" href={BOOK} target="_blank" rel="noopener noreferrer">{bookCall}<ArrowUpRight /></a>
           <button
             className="tb-menu"
             type="button"
@@ -193,17 +197,33 @@ export default function Header() {
             aria-controls="site-nav"
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? 'Close' : 'Menu'}
+            {open ? t.close : t.menu}
           </button>
+          <details className="lang" ref={langRef}>
+            <summary aria-label={`${t.language}: ${LANGS[locale].name}`}>{locale.toUpperCase()}</summary>
+            <ul>
+              {locales.map((l) => (
+                <li key={l}>
+                  <a
+                    href={localePath(l)}
+                    hrefLang={LANGS[l].tag}
+                    lang={LANGS[l].tag}
+                    aria-current={l === locale ? 'true' : undefined}
+                    onClick={() => { document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`; }}
+                  >
+                    {LANGS[l].name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
           <button
             className="theme-toggle"
             type="button"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            aria-label={theme === 'light' ? t.toDark : t.toLight}
+            title={theme === 'light' ? t.toDark : t.toLight}
           >
-            {/* the icon names where the click takes you: a moon in light, a
-                sun in dark (swapped by CSS off data-theme, so no flash) */}
             <svg className="tt-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
             </svg>

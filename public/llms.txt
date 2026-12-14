@@ -1,0 +1,27 @@
+# Matt P. S. (Mateus Pereira da Silva)
+
+> Product, full-stack and AI engineer in Vancouver, BC. Takes products from a rough brief to software in production.
+
+- Role: Product Engineer (senior, full-stack and AI)
+- Open to: Founding Engineer, Product Engineer and Software Engineer roles
+- Best fit: startups and established companies, product-focused engineering, AI-enabled products, complex business workflows
+- Stack: TypeScript, Next.js, React, Node.js, Go, Python, PostgreSQL, AWS, Kafka, LLM APIs, RAG, MCP
+- Languages: English, Spanish, Portuguese
+- Site: https://mattbuilds.io in English, with translations at /pt, /es, /fr, /de and /zh (essays in English only)
+- Contact: mateuspdasilva369@gmail.com
+
+## Work
+
+- [Yesward](https://yesward.vercel.app/en): shows service businesses where visitors drop out between the first click and a quote request. Interactive funnel and revenue calculator. Next.js, TypeScript, Tailwind CSS.
+- [Workflow Execution Engine (WEE)](https://github.com/thettteus/workflow-execution-engine): turns well-defined engineering workflows into versioned, replayable, budgeted pipelines that mix AI workers and deterministic tools.
+- [Plan Patagonia](https://planpatagonia.com/): one place to plan a trip through Patagonia: weather windows, trails, destinations and live conditions.
+- [go-kafka-sdk](https://github.com/thettteus/go-kafka-sdk): shared Kafka producer/consumer plumbing for Go services.
+
+## Writing
+
+- [Stop using the best model for everything](https://mattbuilds.io/writing/stop-using-the-best-model-for-everything): how to choose an AI model per task by weighing cost, risk and complexity.
+
+## Elsewhere
+
+- [GitHub](https://github.com/thettteus)
+- [LinkedIn](https://www.linkedin.com/in/mateuspdasilva)
