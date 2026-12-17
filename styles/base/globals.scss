@@ -122,23 +122,36 @@ header {
   z-index: 1;
 }
 
-/* page grain: a static noise tile without blend mode, so scrolling never repaints it */
-body::after {
+/* page grain: a static noise tile without blend mode, so scrolling never repaints it.
+   Background only: it sits under main, header and footer (z 1). The coloured bands
+   are opaque, so each carries its own copy behind its content */
+body::after,
+:is(.projects, .stk, .writing, .lev)::before {
   content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.12;
+}
+body::after {
   position: fixed;
   /* starts below the iOS safe area: Safari tints the status-bar strip from the
      fixed element at the top edge, and this transparent layer would win over the bar */
   inset: env(safe-area-inset-top, 0px) 0 0;
-  z-index: 9999;
-  pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: var(--grain, 0.12);
+  z-index: 0;
 }
-[data-theme='dark'] body::after {
-  --grain: 0.09;
+:is(.projects, .stk, .writing, .lev) {
+  isolation: isolate;
+}
+[data-theme='dark'] body::after,
+[data-theme='dark'] :is(.projects, .stk, .writing, .lev)::before {
+  opacity: 0.09;
 }
 @media print {
-  body::after {
+  body::after,
+  :is(.projects, .stk, .writing, .lev)::before {
     display: none;
   }
 }
@@ -1828,7 +1841,7 @@ a:hover > .arrow-ur {
 }
 .lev-captions li {
   padding-top: 20px;
-  border-top: 1px dotted #ffffff73;
+  border-top: 1px dotted color-mix(in srgb, #fff 45%, var(--bg));
 }
 .lev-captions li:last-child {
   border-color: var(--signal);
@@ -2367,16 +2380,6 @@ a:hover > .arrow-ur {
 
   img {
     object-fit: cover;
-  }
-  /* film grain: light and dark specks; the page grain is flat grey and vanishes on a photo */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.8 0 0 0 -0.4 1.8 0 0 0 -0.4 1.8 0 0 0 -0.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-    opacity: 0.18;
-    pointer-events: none;
   }
 }
 .per-part:nth-child(1) {
@@ -2974,7 +2977,7 @@ a:hover > .arrow-ur {
 }
 /* full-strength white vibrates on black: soften the contour */
 [data-theme='dark'] {
-  --stroke: color-mix(in srgb, var(--ink) 70%, transparent);
+  --stroke: color-mix(in srgb, var(--ink) 70%, var(--bg));
   --dash: color-mix(in srgb, var(--ink) 30%, transparent);
 }
 
@@ -3261,8 +3264,8 @@ a:hover > .arrow-ur {
 }
 .c-wordmark {
   color: transparent;
-  -webkit-text-stroke: var(--stroke-w) var(--stroke);
-  opacity: 0.55;
+  -webkit-text-stroke: var(--stroke-w) color-mix(in srgb, var(--stroke) 55%, var(--bg));
+  opacity: 1;
   /* outlined glyphs show every overlap, so the tight filled tracking can't stay */
   font-size: 18.5vw;
   letter-spacing: 0.02em;
@@ -3420,17 +3423,20 @@ a:hover > .arrow-ur {
       .wr-list > li:nth-child(3) { animation-range: entry 10% entry 48%; }
     }
 
-    .cover :is(.cover-title, .cover-dek, .cover-actions, .cover-photo-cell, .areas) {
-      animation: sc-copy linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    /* the CTA moves but never fades */
-    .cover .cover-actions {
-      animation-name: sc-sink;
-    }
-    .cover .areas {
-      animation-name: sc-photo;
+    /* desktop only: on phones (either way up) and tablets the blocks slide over one another */
+    @media (min-width: 960px) {
+      .cover :is(.cover-title, .cover-dek, .cover-actions, .cover-photo-cell, .areas) {
+        animation: sc-copy linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+      /* the CTA moves but never fades */
+      .cover .cover-actions {
+        animation-name: sc-sink;
+      }
+      .cover .areas {
+        animation-name: sc-photo;
+      }
     }
 
     .c-wordmark .ch {
@@ -3578,7 +3584,7 @@ a:hover > .arrow-ur {
   padding: 0 12px;
   gap: 6px;
   display: inline-flex;
-  border: 1px solid var(--stroke-soft);
+  border: 1px solid color-mix(in srgb, var(--ink) 26%, var(--bg));
   border-radius: var(--r-sm);
   font-size: var(--fs-small);
   color: var(--ink);
@@ -3841,8 +3847,8 @@ a:hover > .arrow-ur {
    STACK DIAGRAM: the go-kafka-sdk grammar; ~/ai is the one lime panel
    ============================================================ */
 .stk-diagram {
-  --sd-line: color-mix(in srgb, var(--ink) 48%, transparent);
-  --sd-strong: color-mix(in srgb, var(--ink) 78%, transparent);
+  --sd-line: color-mix(in srgb, var(--ink) 48%, var(--bg));
+  --sd-strong: color-mix(in srgb, var(--ink) 78%, var(--bg));
   --sd-key: color-mix(in srgb, var(--black) 35%, var(--signal));
   margin: 0;
 }
