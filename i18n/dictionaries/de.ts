@@ -160,6 +160,23 @@ const de: Dict = {
     codeLanguage: 'Codesprache',
   },
 
+  personal: {
+    title: 'Abseits',
+    titleEm: 'der Tastatur.',
+    text: [
+      'Meine Zeit verbringe ich mit Kunst, Training und Natur (und einem guten, frisch gemahlenen Kaffee). Manchmal gehe ich stundenlang einen Berg hinauf und dann stundenlang wieder hinunter.',
+      'Ich bin Gaucho, geboren an der Grenze zwischen Brasilien und Argentinien. Ein Mate und dazu Costela oder Matambre vom Holzfeuer sind schwer zu schlagen.',
+      'Ich habe in Porto Alegre gelebt, dann an der brasilianischen Küste. Jetzt bin ich in Vancouver, nah am Meer und an den Bergen.',
+    ],
+    photos: {
+      fitzRoy: { place: 'Fitz Roy, Patagonien', alt: 'Matt steht auf Felsen vor dem Fitz Roy und einem türkisfarbenen See' },
+      horse: { place: 'El Calafate, Argentinien', alt: 'Matt zu Pferd in der trockenen Steppe bei El Calafate' },
+      theatre: { place: 'The Orpheum, Vancouver', alt: 'Matt lehnt an einer Steinbalustrade im Orpheum-Theater' },
+    },
+    routeLabel: 'Orte, an denen ich gelebt habe, der Reihe nach',
+    route: ['Grenze Brasilien–Argentinien', 'Porto Alegre', 'Brasilianische Küste', 'Vancouver, BC'],
+  },
+
   contact: {
     ask: 'Du willst etwas bauen?',
     talk: 'Lass uns reden.',

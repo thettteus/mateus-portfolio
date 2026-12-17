@@ -159,6 +159,23 @@ const en = {
     codeLanguage: 'Code language',
   },
 
+  personal: {
+    title: 'Away from',
+    titleEm: 'the keyboard.',
+    text: [
+      'I spend my time on art, working out and nature (and a good, freshly ground coffee). Sometimes I spend hours walking up a mountain, then hours walking back down.',
+      'I’m a gaucho, born on the Brazil–Argentina border. It’s hard to beat a mate, and costela or matambre over a wood fire.',
+      'I lived in Porto Alegre, then on the Brazilian coast. Now I’m in Vancouver, close to both the sea and the mountains.',
+    ],
+    photos: {
+      fitzRoy: { place: 'Fitz Roy, Patagonia', alt: 'Matt standing on rocks in front of Mount Fitz Roy and a turquoise lake' },
+      horse: { place: 'El Calafate, Argentina', alt: 'Matt on horseback in the dry steppe near El Calafate' },
+      theatre: { place: 'The Orpheum, Vancouver', alt: 'Matt leaning on a stone balustrade in the Orpheum theatre' },
+    },
+    routeLabel: 'Places I have lived, in order',
+    route: ['Brazil–Argentina border', 'Porto Alegre', 'Brazilian coast', 'Vancouver, BC'],
+  },
+
   contact: {
     ask: 'Have something to build?',
     talk: 'Let’s talk.',

@@ -160,6 +160,23 @@ const fr: Dict = {
     codeLanguage: 'Langage du code',
   },
 
+  personal: {
+    title: 'Loin',
+    titleEm: 'du clavier.',
+    text: [
+      'Je passe mon temps entre l’art, le sport et la nature (et un bon café fraîchement moulu). Parfois, je passe des heures à gravir une montagne, puis des heures à en redescendre.',
+      'Je suis gaucho, né à la frontière entre le Brésil et l’Argentine. Difficile de faire mieux qu’un maté, et une costela ou un matambre au feu de bois.',
+      'J’ai vécu à Porto Alegre, puis sur la côte brésilienne. Je suis maintenant à Vancouver, près de la mer et des montagnes.',
+    ],
+    photos: {
+      fitzRoy: { place: 'Fitz Roy, Patagonie', alt: 'Matt debout sur des rochers devant le Fitz Roy et un lac turquoise' },
+      horse: { place: 'El Calafate, Argentine', alt: 'Matt à cheval dans la steppe sèche près d’El Calafate' },
+      theatre: { place: 'The Orpheum, Vancouver', alt: 'Matt appuyé sur une balustrade en pierre au théâtre Orpheum' },
+    },
+    routeLabel: 'Les endroits où j’ai vécu, dans l’ordre',
+    route: ['Frontière Brésil–Argentine', 'Porto Alegre', 'Côte brésilienne', 'Vancouver, BC'],
+  },
+
   contact: {
     ask: 'Un projet à construire ?',
     talk: 'Parlons-en.',

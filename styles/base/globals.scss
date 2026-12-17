@@ -255,7 +255,8 @@ img {
 .dl-head,
 .stk-head,
 .lev-head,
-.writing .wk-top {
+.writing .wk-top,
+.per .wk-top {
   padding-inline: var(--reading-inset);
 }
 
@@ -2309,6 +2310,259 @@ a:hover > .arrow-ur {
 }
 
 /* ============================================================
+   PERSONAL
+   ============================================================ */
+.per .wk-top {
+  margin-bottom: var(--space-head);
+}
+/* one sheet: the first paragraph opens it, the first photo stands beside the
+   other two paragraphs and their photos, and the route closes the foot */
+.per-sheet {
+  --pad: clamp(20px, 2.6vw, 36px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: var(--stroke-w) solid var(--stroke);
+  border-radius: var(--r-lg);
+  background: var(--panel-1);
+  letter-spacing: normal;
+}
+/* photos sit inset in their cells, so they never touch a divider or each other */
+.per-part {
+  display: contents;
+
+  p {
+    margin: 0;
+    padding: var(--pad);
+    font-size: var(--fs-body);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  figure {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 0 var(--pad) 14px;
+    font: 400 12px/1.4 var(--font-code);
+    color: var(--ink-3);
+  }
+}
+.per-photo {
+  position: relative;
+  flex: 1;
+  margin: var(--r-gap);
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  isolation: isolate;
+
+  img {
+    object-fit: cover;
+  }
+  /* film grain: light and dark specks; the page grain is flat grey and vanishes on a photo */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.8 0 0 0 -0.4 1.8 0 0 0 -0.4 1.8 0 0 0 -0.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.18;
+    pointer-events: none;
+  }
+}
+.per-part:nth-child(1) {
+  p {
+    grid-area: 1 / 1 / auto / -1;
+    text-wrap: balance;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  figure {
+    grid-area: 2 / 1;
+    border-top: 1px dotted var(--hair);
+    border-right: 1px dotted var(--hair);
+  }
+  .per-photo {
+    aspect-ratio: auto;
+  }
+  img {
+    object-position: 48% 60%;
+  }
+}
+.per-part:nth-child(n + 2) {
+  display: flex;
+  flex-direction: column;
+  grid-row: 2;
+  border-top: 1px dotted var(--hair);
+
+  p {
+    flex: 1;
+    padding-bottom: calc(var(--pad) - var(--r-gap));
+  }
+}
+.per-part:nth-child(3) {
+  border-left: 1px dotted var(--hair);
+
+  img {
+    object-position: 50% 32%;
+  }
+}
+.per-part:nth-child(2) {
+  /* makes up for the divider its neighbours carry, so the photos match in size */
+  .per-photo {
+    margin-right: calc(var(--r-gap) + 1px);
+  }
+  img {
+    object-position: 47% 50%;
+  }
+}
+
+/* where I have lived: a grey hairline through square nodes, lime where I am now */
+.per-route {
+  grid-column: 1 / -1;
+  display: flex;
+  margin: 0;
+  padding: var(--pad);
+  border-top: 1px dotted var(--hair);
+  list-style: none;
+  font: 400 12px/1.4 var(--font-code);
+  color: var(--ink-2);
+
+  li {
+    position: relative;
+    flex: 1;
+    padding-top: 26px;
+  }
+  li:last-child {
+    flex: none;
+    color: var(--ink);
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--hair);
+    background: var(--node);
+  }
+  li:last-child::before {
+    border-color: var(--ok-edge);
+    background: var(--signal);
+  }
+  .per-here {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: var(--black);
+    stroke-width: 1.5;
+  }
+  /* open chevron at the end of each line */
+  li:not(:last-child) > span::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    border: solid var(--hair);
+    border-width: 1px 1px 0 0;
+    rotate: 45deg;
+  }
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 21px;
+    right: 8px;
+    border-top: 1px solid var(--hair);
+  }
+}
+
+@media (max-width: 959px) {
+  .per-sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .per-part:nth-child(1) {
+    p {
+      grid-area: auto / 1 / auto / -1;
+    }
+    figure {
+      grid-area: auto / 1 / auto / -1;
+      border-right: 0;
+      border-bottom: 1px dotted var(--hair);
+    }
+    .per-photo {
+      aspect-ratio: 5 / 4;
+    }
+  }
+  .per-part:nth-child(n + 2) {
+    grid-row: auto;
+    border-top: 0;
+  }
+}
+/* phones: the text reads as one block, then one wide photo over two upright ones;
+   the route would only repeat the text */
+@media (max-width: 659px) {
+  .per-part:nth-child(n) {
+    display: contents;
+
+    p {
+      grid-column: 1 / -1;
+      order: -1;
+    }
+  }
+  .per-part:nth-child(n + 2) {
+    p {
+      padding-top: 0;
+    }
+    .per-photo {
+      flex: none;
+      aspect-ratio: 4 / 5;
+    }
+    figcaption {
+      flex: 1;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding-inline: 14px;
+    }
+  }
+  .per-part:nth-child(2) figcaption {
+    padding-left: var(--pad);
+  }
+  .per-part:nth-child(3) figure {
+    border-left: 1px dotted var(--hair);
+  }
+  .per-part:nth-child(1) p {
+    padding-bottom: 16px;
+  }
+  .per-part:nth-child(2) p {
+    padding-bottom: 12px;
+  }
+  .per-part:nth-child(3) p {
+    padding-bottom: var(--pad);
+  }
+  .per-route {
+    display: none;
+  }
+}
+
+/* ============================================================
    CONTACT
    ============================================================ */
 .contact {
@@ -3148,7 +3402,7 @@ a:hover > .arrow-ur {
     }
 
     /* the folder (tabs and body together) settles as one sheet */
-    :is(.wk-folder, .dl-layers, .stk-diagram, .c-panel) {
+    :is(.wk-folder, .dl-layers, .stk-diagram, .per-sheet, .c-panel) {
       animation: sc-settle linear both;
       animation-timing-function: var(--ease);
       animation-timeline: view();

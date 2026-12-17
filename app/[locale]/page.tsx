@@ -8,6 +8,7 @@ import { Leverage } from '@/components/sections/Leverage';
 import { Depth } from '@/components/sections/Depth';
 import TechStack from '@/components/sections/Depth/TechStack';
 import { Writing } from '@/components/sections/Writing';
+import { Personal } from '@/components/sections/Personal';
 import { Contact } from '@/components/sections/Contact';
 import { LANGS, SITE, languageAlternates, localePath, locales, type Locale } from '@/i18n/config';
 import { getDict } from '@/i18n/dictionaries';
@@ -64,6 +65,7 @@ export default async function Home({ params }: Props) {
         <TechStack t={t.stack} />
         <Leverage t={t.leverage} />
         <Writing t={t.writing} locale={locale} />
+        <Personal t={t.personal} locale={locale} />
         <Contact t={t.contact} />
       </main>
     </>
