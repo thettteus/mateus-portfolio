@@ -4,7 +4,7 @@ const pt: Dict = {
   meta: {
     title: 'Matt P. S. — Engenheiro de Produto, Full-stack e IA',
     description:
-      'Matt P. S. é engenheiro de produto full-stack em Vancouver. Cria ferramentas de IA como o WEE para avaliar revisões de código.',
+      'Matt P. S. desenvolve produtos de IA para empresas e criou o WEE, ferramenta open source que compara modelos de IA na revisão de pull requests.',
     ogAlt: 'Matt P. S. — Engenheiro de Produto, Full-stack e IA. Da ambiguidade à produção.',
   },
 
@@ -30,7 +30,7 @@ const pt: Dict = {
   hero: {
     title: ['Da ambiguidade', 'à produção.'],
     titleFit: 0.95,
-    dek: 'Sou engenheiro de produto full-stack. Crio ferramentas de IA para quem desenvolve software.',
+    dek: 'Desenvolvo produtos de IA para empresas, dos agentes que automatizam fluxos de trabalho às interfaces que as equipes usam no dia a dia.',
     ask: 'Pergunte o que quiser',
     askSubject: 'Olá, Matt',
     portraitAlt: 'Retrato de Matt P. S.',
@@ -70,7 +70,7 @@ const pt: Dict = {
         links: ['Visitar o Yesward'],
       },
       wee: {
-        role: 'Criador · Open source',
+        role: 'Criador · Projeto pessoal open source',
         lead: 'Um modelo de IA mais barato revisa um pull request tão bem quanto? O WEE repete as mesmas entradas para comparar custo e decisões.',
         contribution: 'Construí um avaliador que mede com que frequência os modelos concordam. Qualquer troca passa pela aprovação de um desenvolvedor.',
         alt: 'Editor de workflows do WEE com templates e um canvas para adicionar etapas',

@@ -4,7 +4,7 @@ const de: Dict = {
   meta: {
     title: 'Matt P. S. — Product-, Full-Stack- und KI-Engineer',
     description:
-      'Matt P. S. ist Full-Stack-Produktentwickler in Vancouver. Er entwickelt KI-Tools wie WEE für den Vergleich von Code-Reviews.',
+      'Matt P. S. entwickelt KI-Produkte für Unternehmen und hat WEE entwickelt, ein Open-Source-Tool zum Vergleich von KI-Modellen bei Pull-Request-Reviews.',
     ogAlt: 'Matt P. S. — Product-, Full-Stack- und KI-Engineer. Vom Unklaren in Produktion.',
   },
 
@@ -30,7 +30,7 @@ const de: Dict = {
   hero: {
     title: ['Vom Unklaren', 'in Produktion.'],
     titleFit: 1,
-    dek: 'Ich bin Full-Stack-Produktentwickler. Ich baue KI-Tools für Entwickler.',
+    dek: 'Ich entwickle KI-Produkte für Unternehmen, von Agenten, die Arbeitsabläufe automatisieren, bis zu Oberflächen, mit denen Teams täglich arbeiten.',
     ask: 'Frag mich alles',
     askSubject: 'Hallo Matt',
     portraitAlt: 'Porträt von Matt P. S.',
@@ -70,7 +70,7 @@ const de: Dict = {
         links: ['Zu Yesward'],
       },
       wee: {
-        role: 'Autor · Open Source',
+        role: 'Autor · Open-Source-Nebenprojekt',
         lead: 'Kann ein günstigeres KI-Modell einen Pull Request genauso gut reviewen? WEE spielt dieselben Eingaben erneut ab und vergleicht Kosten und Entscheidungen.',
         contribution: 'Ich habe einen Evaluator gebaut, der misst, wie oft die Modelle übereinstimmen. Jeden Wechsel gibt ein Entwickler frei.',
         alt: 'WEE-Workflow-Editor mit Vorlagen und einer Arbeitsfläche für neue Schritte',

@@ -2,7 +2,7 @@ const en = {
   meta: {
     title: 'Matt P. S. — Product, Full-stack & AI Engineer',
     description:
-      'Matt P. S. is a full-stack product engineer in Vancouver. He builds AI tools for developers, including WEE for evaluating code reviews.',
+      'Matt P. S. builds AI products for enterprise teams and created WEE, an open-source tool for comparing AI models on pull requests.',
     ogAlt: 'Matt P. S. — Product, Full-stack & AI Engineer. From ambiguity to production.',
   },
 
@@ -29,7 +29,7 @@ const en = {
     title: ['From ambiguity', 'to production.'],
     // scales the headline so its longest line fits the column like the English one
     titleFit: 1,
-    dek: 'I’m a full-stack product engineer. I build AI tools for developers.',
+    dek: 'I build AI products for enterprise teams, from the agents that run workflows to the interfaces people use every day.',
     ask: 'Ask me anything',
     askSubject: 'Hello Matt',
     portraitAlt: 'Portrait of Matt P. S.',
@@ -69,7 +69,7 @@ const en = {
         links: ['Visit Yesward'],
       },
       wee: {
-        role: 'Creator · Open source',
+        role: 'Creator · Open-source side project',
         lead: 'Can a cheaper AI model review a pull request just as well? WEE replays the same inputs to compare cost and decisions.',
         contribution: 'I built an evaluator that checks how often the models agree. A developer approves any switch.',
         alt: 'WEE workflow editor with templates and a canvas for adding steps',

@@ -4,7 +4,7 @@ const zh: Dict = {
   meta: {
     title: 'Matt P. S. — 产品、全栈与 AI 工程师',
     description:
-      'Matt P. S. 是常驻温哥华的全栈产品工程师。他为开发者打造 AI 工具，包括比较代码审查结果的 WEE。',
+      'Matt P. S. 为企业开发 AI 产品，也是开源工具 WEE 的作者。WEE 用同一批拉取请求比较不同 AI 模型的代码审查表现。',
     ogAlt: 'Matt P. S. — 产品、全栈与 AI 工程师。从模糊需求到正式上线。',
   },
 
@@ -30,7 +30,7 @@ const zh: Dict = {
   hero: {
     title: ['从模糊需求', '到正式上线。'],
     titleFit: 1,
-    dek: '我是全栈产品工程师。我为开发者打造 AI 工具。',
+    dek: '我为企业团队开发 AI 产品，从自动执行工作流程的智能体，到团队每天使用的操作界面。',
     ask: '有问题尽管问',
     askSubject: '你好，Matt',
     portraitAlt: 'Matt P. S. 的肖像',
@@ -70,7 +70,7 @@ const zh: Dict = {
         links: ['访问 Yesward'],
       },
       wee: {
-        role: '作者 · 开源',
+        role: '作者 · 个人开源项目',
         lead: '换一个更便宜的 AI 模型来审 PR，效果能一样好吗？WEE 用相同的输入重放，对比成本和判断结果。',
         contribution: '我做了一个评估器，统计不同模型结论一致的比例。要不要切换模型，由开发者确认。',
         alt: 'WEE 工作流编辑器，带模板和可添加步骤的画布',
