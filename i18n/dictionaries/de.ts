@@ -4,7 +4,7 @@ const de: Dict = {
   meta: {
     title: 'Matt P. S. — Product-, Full-Stack- und KI-Engineer',
     description:
-      'Matt P. S. ist Full-Stack-Produktentwickler in Vancouver und Gründer von Plan Patagonia. Er entwickelt KI-Tools wie WEE für den Vergleich von Code-Reviews.',
+      'Matt P. S. ist Full-Stack-Produktentwickler in Vancouver. Er entwickelt KI-Tools wie WEE für den Vergleich von Code-Reviews.',
     ogAlt: 'Matt P. S. — Product-, Full-Stack- und KI-Engineer. Vom Unklaren in Produktion.',
   },
 
@@ -30,12 +30,12 @@ const de: Dict = {
   hero: {
     title: ['Vom Unklaren', 'in Produktion.'],
     titleFit: 1,
-    dek: 'Ich bin Full-Stack-Produktentwickler und Gründer. Ich baue KI-Tools für Entwickler.',
+    dek: 'Ich bin Full-Stack-Produktentwickler. Ich baue KI-Tools für Entwickler.',
     ask: 'Frag mich alles',
     askSubject: 'Hallo Matt',
     portraitAlt: 'Porträt von Matt P. S.',
     verified: 'Verifiziert',
-    role: ['Product Engineer', 'Gründer von Plan Patagonia'],
+    role: ['Product Engineer', 'Software, KI und Daten'],
     location: 'Vancouver, BC',
     bio: 'Seit 5+ Jahren bringe ich Produkte vom CEO-Briefing in Produktion: KI-Agenten, Datenpipelines und Oberflächen, die täglich genutzt werden.',
     areasLabel: 'Woran ich arbeite',

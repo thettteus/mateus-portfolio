@@ -4,7 +4,7 @@ const zh: Dict = {
   meta: {
     title: 'Matt P. S. — 产品、全栈与 AI 工程师',
     description:
-      'Matt P. S. 是常驻温哥华的全栈产品工程师、Plan Patagonia 创始人。他为开发者打造 AI 工具，包括比较代码审查结果的 WEE。',
+      'Matt P. S. 是常驻温哥华的全栈产品工程师。他为开发者打造 AI 工具，包括比较代码审查结果的 WEE。',
     ogAlt: 'Matt P. S. — 产品、全栈与 AI 工程师。从模糊需求到正式上线。',
   },
 
@@ -30,12 +30,12 @@ const zh: Dict = {
   hero: {
     title: ['从模糊需求', '到正式上线。'],
     titleFit: 1,
-    dek: '我是全栈产品工程师，也是创业者。我为开发者打造 AI 工具。',
+    dek: '我是全栈产品工程师。我为开发者打造 AI 工具。',
     ask: '有问题尽管问',
     askSubject: '你好，Matt',
     portraitAlt: 'Matt P. S. 的肖像',
     verified: '已认证',
-    role: ['产品工程师', 'Plan Patagonia 创始人'],
+    role: ['产品工程师', '软件、AI 与数据'],
     location: '加拿大温哥华',
     bio: '5 年多来，我把产品从 CEO 的第一份需求一路带到上线。我交付 AI 智能体、数据管道，以及人们每天使用的界面。',
     areasLabel: '我的工作领域',

@@ -4,7 +4,7 @@ const es: Dict = {
   meta: {
     title: 'Matt P. S. — Ingeniero de producto, full-stack e IA',
     description:
-      'Matt P. S. es ingeniero de producto full-stack en Vancouver y fundador de Plan Patagonia. Crea herramientas de IA como WEE para evaluar revisiones de código.',
+      'Matt P. S. es ingeniero de producto full-stack en Vancouver. Crea herramientas de IA como WEE para evaluar revisiones de código.',
     ogAlt: 'Matt P. S. — Ingeniero de producto, full-stack e IA. De la ambigüedad a producción.',
   },
 
@@ -30,12 +30,12 @@ const es: Dict = {
   hero: {
     title: ['De la ambigüedad', 'a producción.'],
     titleFit: 0.86,
-    dek: 'Soy ingeniero de producto full-stack y fundador. Creo herramientas de IA para desarrolladores.',
+    dek: 'Soy ingeniero de producto full-stack. Creo herramientas de IA para desarrolladores.',
     ask: 'Pregúntame lo que quieras',
     askSubject: 'Hola, Matt',
     portraitAlt: 'Retrato de Matt P. S.',
     verified: 'Verificado',
-    role: ['Ingeniero de producto', 'Fundador de Plan Patagonia'],
+    role: ['Ingeniero de producto', 'Software, IA y datos'],
     location: 'Vancouver, BC',
     bio: '5+ años llevando productos del brief del CEO a producción: agentes de IA, pipelines de datos e interfaces de uso diario.',
     areasLabel: 'En qué trabajo',

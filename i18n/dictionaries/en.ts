@@ -2,7 +2,7 @@ const en = {
   meta: {
     title: 'Matt P. S. — Product, Full-stack & AI Engineer',
     description:
-      'Matt P. S. is a full-stack product engineer and founder of Plan Patagonia in Vancouver. He builds AI tools for developers, including WEE for evaluating code reviews.',
+      'Matt P. S. is a full-stack product engineer in Vancouver. He builds AI tools for developers, including WEE for evaluating code reviews.',
     ogAlt: 'Matt P. S. — Product, Full-stack & AI Engineer. From ambiguity to production.',
   },
 
@@ -29,12 +29,12 @@ const en = {
     title: ['From ambiguity', 'to production.'],
     // scales the headline so its longest line fits the column like the English one
     titleFit: 1,
-    dek: 'I’m a full-stack product engineer and founder. I build AI tools for developers.',
+    dek: 'I’m a full-stack product engineer. I build AI tools for developers.',
     ask: 'Ask me anything',
     askSubject: 'Hello Matt',
     portraitAlt: 'Portrait of Matt P. S.',
     verified: 'Verified',
-    role: ['Product engineer', 'Founder of Plan Patagonia'],
+    role: ['Product engineer', 'Software, AI and data'],
     location: 'Vancouver, BC',
     bio: '5+ years taking products from a CEO’s first brief to production. I ship AI agents, data pipelines and the interfaces people use every day.',
     areasLabel: 'What I work on',
